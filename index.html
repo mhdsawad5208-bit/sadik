@@ -32,7 +32,7 @@ body{
   color:var(--text);
 }
 
-/* Login Screen positioned around the green-dot area with full visible background */
+/* Login Screen with Background Photo */
 .login-wrap{
   position:relative;
   min-height:100vh;
@@ -49,18 +49,19 @@ body{
   background:rgba(20,28,10,0.14);
 }
 .login-card{
-  position:relative;
+  position:absolute;
   z-index:2;
-  width:100%;
-  max-width:400px;
-  margin-top:9vh;
-  margin-left:18%;
-  background:rgba(47,59,24,0.26);
+  top:22vh;
+  left:10.5%;
+  width:28.5%;
+  min-width:290px;
+  max-width:390px;
+  background:rgba(47,59,24,0.28);
   backdrop-filter:blur(5px);
   -webkit-backdrop-filter:blur(5px);
   border:1.5px solid rgba(255,255,255,0.45);
-  border-radius:20px;
-  padding:20px 18px;
+  border-radius:18px;
+  padding:16px 15px;
   color:#ffffff;
   box-shadow:0 16px 36px rgba(0,0,0,0.28);
 }
@@ -368,6 +369,10 @@ td{
 
 @media (max-width:860px){
   .login-card{
+    position:relative;
+    top:auto;
+    left:auto;
+    width:100%;
     margin:28px auto;
     max-width:390px;
   }
