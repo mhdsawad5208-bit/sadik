@@ -11,14 +11,12 @@
   --olive:#4d5d2b;
   --olive-mid:#637538;
   --olive-light:#eef2e3;
-  --olive-accent:#8fa34c;
-  --sage-card:#f4f7ec;
-  --cream-card:#fbf8ef;
-  --mint-card:#edf6f0;
-  --sand-card:#faf2e6;
+  --sage-card:rgba(244,247,236,0.92);
+  --cream-card:rgba(251,248,239,0.92);
+  --mint-card:rgba(237,246,240,0.92);
+  --sand-card:rgba(250,242,230,0.92);
   --green:#2e7d32;
   --red:#c62828;
-  --blue:#3b5b28;
   --border:#b7c29a;
   --text:#1e2611;
   --muted:#525e3c;
@@ -26,49 +24,53 @@
 body{
   margin:0;
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
-  background:var(--olive-light);
+  background-image:url('1000472044.jpg'), linear-gradient(135deg,#2f3b18 0%,#4d5d2b 100%);
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
   color:var(--text);
 }
 
-/* Transparent Login Screen over Background Image */
+/* Login Screen positioned around the green-dot area with full visible background */
 .login-wrap{
   position:relative;
   min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:16px;
+  width:100%;
   background-image:url('1000472044.jpg'), linear-gradient(135deg,#2f3b18 0%,#4d5d2b 100%);
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
+  overflow:hidden;
 }
 .login-overlay{
   position:absolute;
   inset:0;
-  background:rgba(28,36,14,0.28);
+  background:rgba(20,28,10,0.14);
 }
 .login-card{
   position:relative;
   z-index:2;
   width:100%;
-  max-width:420px;
-  background:rgba(47,59,24,0.34);
-  backdrop-filter:blur(7px);
-  -webkit-backdrop-filter:blur(7px);
-  border:1.5px solid rgba(255,255,255,0.42);
+  max-width:400px;
+  margin-top:9vh;
+  margin-left:18%;
+  background:rgba(47,59,24,0.26);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  border:1.5px solid rgba(255,255,255,0.45);
   border-radius:20px;
-  padding:22px 18px;
+  padding:20px 18px;
   color:#ffffff;
-  box-shadow:0 16px 36px rgba(0,0,0,0.32);
+  box-shadow:0 16px 36px rgba(0,0,0,0.28);
 }
 .login-card label{
   color:#f7fae9;
-  text-shadow:0 1px 2px rgba(0,0,0,0.65);
+  text-shadow:0 1px 2px rgba(0,0,0,0.75);
 }
 .login-card input,
 .login-card select{
-  background:rgba(255,255,255,0.78);
+  background:rgba(255,255,255,0.76);
   color:#1e2611;
   border-color:rgba(255,255,255,0.65);
 }
@@ -82,7 +84,7 @@ body{
   padding:10px 6px;
   border:1.5px solid rgba(255,255,255,0.45);
   border-radius:11px;
-  background:rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.20);
   font-weight:800;
   font-size:13px;
   color:#ffffff;
@@ -102,7 +104,7 @@ body{
 .sidebar{
   width:235px;
   flex-shrink:0;
-  background:linear-gradient(180deg,#3a481e 0%,#283313 100%);
+  background:linear-gradient(180deg,rgba(58,72,30,0.95) 0%,rgba(40,51,19,0.97) 100%);
   color:#f3f7e8;
   display:flex;
   flex-direction:column;
@@ -190,10 +192,13 @@ body{
   min-width:0;
   display:flex;
   flex-direction:column;
-  background:linear-gradient(180deg,#eef3e2 0%,#e5ecd4 100%);
+  background-image:url('1000472044.jpg'), linear-gradient(180deg,rgba(238,243,226,0.84) 0%,rgba(229,236,212,0.88) 100%);
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
 }
 .topbar{
-  background:linear-gradient(90deg,#4d5d2b 0%,#637638 100%);
+  background:linear-gradient(90deg,rgba(77,93,43,0.95) 0%,rgba(99,118,56,0.95) 100%);
   color:#ffffff;
   border-bottom:1px solid #3c4a20;
   padding:12px 16px;
@@ -223,13 +228,14 @@ body{
   padding:14px 12px 48px;
 }
 
-/* Colourful Cards (No Plain White) */
+/* Colourful Cards */
 .card{
   background:var(--sage-card);
+  backdrop-filter:blur(3px);
   border-radius:13px;
   padding:14px;
   margin-bottom:12px;
-  box-shadow:0 3px 10px rgba(47,59,24,.08);
+  box-shadow:0 3px 10px rgba(47,59,24,.10);
   border:1.5px solid var(--border);
 }
 .card.warm{background:var(--cream-card);border-color:#d8c99b}
@@ -253,7 +259,7 @@ body{
 }
 .subtab-btn{
   border:1.5px solid var(--olive);
-  background:#e3ebd0;
+  background:rgba(227,235,208,0.92);
   color:var(--olive-dark);
   padding:8px 14px;
   border-radius:9px;
@@ -270,12 +276,12 @@ body{
   display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;
 }
 .kpi{
-  background:#e9f0d8;border-radius:12px;padding:13px;
+  background:rgba(233,240,216,0.92);border-radius:12px;padding:13px;
   border:1.5px solid #b5c48e;border-top:4px solid var(--olive);
 }
-.kpi.amber{background:#f7f1d9;border-color:#d7c688;border-top-color:#8c7a2b}
-.kpi.green{background:#e4f2e7;border-color:#9ec7a7;border-top-color:#2e7d32}
-.kpi.red{background:#f8e6e2;border-color:#dfa59c;border-top-color:#b91c1c}
+.kpi.amber{background:rgba(247,241,217,0.92);border-color:#d7c688;border-top-color:#8c7a2b}
+.kpi.green{background:rgba(228,242,231,0.92);border-color:#9ec7a7;border-top-color:#2e7d32}
+.kpi.red{background:rgba(248,230,226,0.92);border-color:#dfa59c;border-top-color:#b91c1c}
 .kpi-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
 .kpi-val{font-size:20px;font-weight:800;color:var(--olive-dark)}
 
@@ -287,7 +293,7 @@ label{display:block;font-size:12px;font-weight:700;color:#2f3b18;margin-bottom:4
 input,select,textarea{
   width:100%;padding:9px 10px;
   border:1.5px solid #9eae79;border-radius:9px;
-  font-size:13.5px;color:var(--text);background:#f9fbf4;font-family:inherit;
+  font-size:13.5px;color:var(--text);background:rgba(249,251,244,0.95);font-family:inherit;
 }
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--olive)}
 
@@ -314,7 +320,7 @@ th{
 }
 td{
   padding:7px 6px;border:1px solid #b6c496;
-  font-size:13px;text-align:center;background:#f7faf0;
+  font-size:13px;text-align:center;background:rgba(247,250,240,0.92);
 }
 
 .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}
@@ -323,13 +329,13 @@ td{
 .badge.present{background:#d9f0df;color:#1f6629}
 
 .alert-box{
-  background:#fde8e4;border:1.5px solid #e8998e;color:#8e1919;
+  background:rgba(253,232,228,0.95);border:1.5px solid #e8998e;color:#8e1919;
   padding:10px 12px;border-radius:10px;margin-bottom:10px;
   font-size:13px;font-weight:700;
 }
 
 .report-banner{
-  background:#e7f0d2;
+  background:rgba(231,240,210,0.94);
   border:1.5px solid #96ab65;
   border-radius:10px;
   padding:10px 12px;
@@ -352,7 +358,7 @@ td{
 
 @media print{
   .no-print{display:none!important}
-  body{background:#fff!important}
+  body{background:#fff!important;background-image:none!important}
   .app-layout{display:block}
   .wrap{max-width:100%;padding:0}
   .card,.report-banner{background:#fff!important;box-shadow:none;border:1px solid #000}
@@ -361,6 +367,10 @@ td{
 }
 
 @media (max-width:860px){
+  .login-card{
+    margin:28px auto;
+    max-width:390px;
+  }
   .app-layout{flex-direction:column}
   .sidebar{
     width:100%;
@@ -409,8 +419,8 @@ td{
   <div class="login-card">
     <div style="text-align:center">
       <div style="font-size:34px">🚌</div>
-      <h2 style="margin:6px 0 2px;font-size:20px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)" id="loginSchoolTitle">SCHOOL BUS PORTAL</h2>
-      <div style="font-size:12.5px;color:#eef6d8;text-shadow:0 1px 2px rgba(0,0,0,.6)">Select Login Role</div>
+      <h2 style="margin:6px 0 2px;font-size:20px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65)" id="loginSchoolTitle">SCHOOL BUS PORTAL</h2>
+      <div style="font-size:12.5px;color:#eef6d8;text-shadow:0 1px 2px rgba(0,0,0,.65)">Select Login Role</div>
     </div>
 
     <div class="role-grid">
@@ -456,7 +466,7 @@ td{
     </div>
 
     <button type="button" class="btn green" id="btnDoLogin" style="margin-top:6px;font-size:15px">Login</button>
-    <div style="margin-top:10px;font-size:11.5px;color:#f3f9e3;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.65)">
+    <div style="margin-top:10px;font-size:11.5px;color:#f3f9e3;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.7)">
       Demo Parent: <strong>ADM-101</strong> / <strong>9447123456</strong> / Pass <strong>1234</strong>
     </div>
   </div>
@@ -947,7 +957,6 @@ td{
             </div>
           </div>
 
-          <!-- Add Person Going on Extra Trip Directly Inside OD Report -->
           <div class="grid-4 no-print" style="margin-bottom:8px">
             <div class="field">
               <label>Driver / Cleaner</label>
@@ -1108,6 +1117,13 @@ function applyLoginBackground(){
     ? bg.replace(/'/g, "%27")
     : "1000472044.jpg";
   $("loginScreen").style.backgroundImage = `url('${safeUrl}'), linear-gradient(135deg,#2f3b18 0%,#4d5d2b 100%)`;
+  document.body.style.backgroundImage = `url('${safeUrl}'), linear-gradient(135deg,#2f3b18 0%,#4d5d2b 100%)`;
+  if($("appShell")){
+    const mainEl = document.querySelector(".main-area");
+    if(mainEl){
+      mainEl.style.backgroundImage = `url('${safeUrl}'), linear-gradient(180deg,rgba(238,243,226,0.84) 0%,rgba(229,236,212,0.88) 100%)`;
+    }
+  }
 }
 
 async function initFirebase(){
@@ -1759,7 +1775,6 @@ function renderAll(){
     }).join("") : '<tr><td colspan="6">No students in this bus</td></tr>';
   }
 
-  // OD Tab Table
   $("odSumText").textContent = totalOd.toFixed(2);
   $("odTableBody").innerHTML = ods.length ? ods.map(o => `<tr>
     <td>${esc(o.date)}</td>
@@ -1771,7 +1786,6 @@ function renderAll(){
     <td><button class="btn sm del" data-del-od="${esc(o.id)}">Del</button></td>
   </tr>`).join("") : '<tr><td colspan="7">No OD allowance records</td></tr>';
 
-  // Report Sub-tab 1: Bus Students Report with School Name, Address & Bus Details
   const repBusId = $("repBusSelect").value;
   const repStuds = students.filter(s => !repBusId || s.busId === repBusId);
   const selBusObj = buses.find(b => b.id === repBusId);
@@ -1795,7 +1809,6 @@ function renderAll(){
     </tr>`;
   }).join("") : '<tr><td colspan="7">No students found for selected bus</td></tr>';
 
-  // Report Sub-tab 2: OD Allowance Report with School Name & Address
   $("repOdSchoolName").textContent = sName;
   $("repOdSchoolAddr").textContent = sAddr;
   $("repOdTotal").textContent = totalOd.toFixed(2);
