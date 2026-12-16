@@ -870,8 +870,8 @@ td{
               <input type="file" id="loginBgFile" accept="image/*">
             </div>
             <div class="field">
-              <label>Or Background Photo URL / File Name (Default: login-bg.jpg)</label>
-              <input id="setLoginBgUrl" placeholder="login-bg.jpg">
+              <label>Or Background Photo URL / File Name (Default: 1000472044.jpg)</label>
+              <input id="setLoginBgUrl" placeholder="1000472044.jpg">
             </div>
           </div>
           <div class="btn-row" style="max-width:460px">
@@ -914,7 +914,7 @@ const today = () => new Date().toISOString().slice(0,10);
 const uid = p => p + "_" + Date.now() + "_" + Math.random().toString(36).slice(2,5);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-let settings = JSON.parse(localStorage.getItem("sb_v3_settings") || '{"schoolName":"ST. MARY\'S PUBLIC SCHOOL","adminPass":"1234","driverPin":"1234","loginBg":"login-bg.jpg"}');
+let settings = JSON.parse(localStorage.getItem("sb_v3_settings") || '{"schoolName":"ST. MARY\'S PUBLIC SCHOOL","adminPass":"1234","driverPin":"1234","loginBg":"1000472044.jpg"}');
 let buses = JSON.parse(localStorage.getItem("sb_v3_buses") || '[{"id":"b1","busNo":"Bus 1","reg":"KL-10-AB-1234","cap":45,"driver":"Rajan - 9847011223","cleaner":"Mani - 9847099887","places":"Town, Market, Hospital, School"}]');
 let routes = JSON.parse(localStorage.getItem("sb_v3_routes") || '[{"id":"r1","busId":"b1","name":"Route 1 - Town","stops":"Town Junction, Market, Hospital","time":"8:00 AM - 4:30 PM"}]');
 let students = JSON.parse(localStorage.getItem("sb_v3_students") || '[{"id":"s1","adm":"ADM-101","name":"Aryan Menon","cls":"5","div":"A","place":"Town Junction","busId":"b1","phone":"9447123456"}]');
@@ -937,10 +937,10 @@ function toast(msg, type="ok"){
 }
 
 function applyLoginBackground(){
-  const bg = (settings.loginBg || "login-bg.jpg").trim();
+  const bg = (settings.loginBg || "1000472044.jpg").trim();
   const safeUrl = bg.startsWith("data:") || bg.startsWith("http") || bg.startsWith("./") || !bg.includes(" ")
     ? bg.replace(/'/g, "%27")
-    : "login-bg.jpg";
+    : "1000472044.jpg";
   $("loginScreen").style.backgroundImage = `url('${safeUrl}'), linear-gradient(135deg,#0f172a 0%,#1e293b 100%)`;
 }
 
@@ -1391,12 +1391,12 @@ $("btnSaveGeneralSet").addEventListener("click", async () => {
 });
 
 $("btnResetBg").addEventListener("click", async () => {
-  settings.loginBg = "login-bg.jpg";
-  $("setLoginBgUrl").value = "login-bg.jpg";
+  settings.loginBg = "1000472044.jpg";
+  $("setLoginBgUrl").value = "1000472044.jpg";
   $("loginBgFile").value = "";
   applyLoginBackground();
   await pushToCloud();
-  toast("Reset to login-bg.jpg");
+  toast("Reset to 1000472044.jpg");
 });
 
 /* Render */
@@ -1406,7 +1406,7 @@ function renderAll(){
   $("setSchoolName").value = settings.schoolName;
   $("setAdminPass").value = settings.adminPass;
   $("setDriverPin").value = settings.driverPin;
-  $("setLoginBgUrl").value = settings.loginBg?.startsWith("data:") ? "Uploaded Photo" : (settings.loginBg || "login-bg.jpg");
+  $("setLoginBgUrl").value = settings.loginBg?.startsWith("data:") ? "Uploaded Photo" : (settings.loginBg || "1000472044.jpg");
 
   const dToday = $("attDateInput").value || today();
   const dayAtt = attendance[dToday] || {};
