@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>School Bus Management System</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#0f172a;
+  --navy2:#1e293b;
+  --amber:#f59e0b;
+  --blue:#2563eb;
+  --green:#16a34a;
+  --red:#dc2626;
+  --bg:#f1f5f9;
+  --card:#ffffff;
+  --border:#cbd5e1;
+  --text:#0f172a;
+  --muted:#475569;
+}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* Login Screen */
+.login-wrap{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+}
+.login-card{
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border-radius:18px;
+  padding:22px 18px;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+.role-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:14px 0;
+}
+.role-btn{
+  padding:11px 6px;
+  border:2px solid #cbd5e1;
+  border-radius:12px;
+  background:#f8fafc;
+  font-weight:800;
+  font-size:13px;
+  color:#334155;
+  cursor:pointer;
+  text-align:center;
+}
+.role-btn.active{
+  border-color:var(--amber);
+  background:#fef3c7;
+  color:#0f172a;
+}
+
+/* Header & Tabs */
+.app-header{
+  background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+  color:#fff;
+  padding:12px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-badge{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--amber);color:#0f172a;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:900;
+}
+.brand-title{margin:0;font-size:16px;font-weight:800}
+.brand-sub{font-size:11px;color:#cbd5e1}
+.user-bar{display:flex;align-items:center;gap:8px}
+.role-pill{
+  background:rgba(245,158,11,.2);
+  border:1px solid var(--amber);
+  color:#fde68a;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:800;
+}
+.logout-btn{
+  background:#dc2626;color:#fff;border:0;
+  padding:6px 11px;border-radius:8px;
+  font-size:12px;font-weight:700;cursor:pointer;
+}
+
+.nav-bar{
+  position:sticky;top:0;z-index:100;
+  background:var(--navy2);
+  padding:6px;
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+  gap:5px;
+  box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+.nav-btn{
+  border:0;border-radius:8px;
+  padding:9px 3px;
+  font-size:11.5px;font-weight:700;
+  background:#334155;color:#e2e8f0;
+  cursor:pointer;white-space:nowrap;
+}
+.nav-btn.active{
+  background:var(--amber);
+  color:#0f172a;
+}
+
+.wrap{max-width:1080px;margin:0 auto;padding:12px 10px 48px}
+.card{
+  background:var(--card);
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow:0 2px 8px rgba(15,23,42,.06);
+  border:1px solid #e2e8f0;
+}
+.card-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:8px;flex-wrap:wrap;
+  margin-bottom:10px;padding-bottom:8px;
+  border-bottom:1px solid #e2e8f0;
+}
+.card-head h3{margin:0;font-size:15.5px;font-weight:800;color:var(--navy)}
+
+.kpi-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;
+}
+.kpi{
+  background:#fff;border-radius:12px;padding:12px;
+  border:1px solid #e2e8f0;border-left:4px solid var(--blue);
+}
+.kpi.amber{border-left-color:var(--amber)}
+.kpi.green{border-left-color:var(--green)}
+.kpi.red{border-left-color:var(--red)}
+.kpi-label{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.kpi-val{font-size:19px;font-weight:800;color:var(--navy)}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.field{margin-bottom:10px}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+input,select,textarea{
+  width:100%;padding:9px 10px;
+  border:1.5px solid var(--border);border-radius:9px;
+  font-size:13.5px;color:var(--text);background:#fff;font-family:inherit;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+
+.btn{
+  padding:10px 12px;border:0;border-radius:9px;
+  font-size:13.5px;font-weight:700;color:#fff;
+  background:var(--blue);cursor:pointer;width:100%;
+}
+.btn.green{background:var(--green)}
+.btn.amber{background:var(--amber);color:#0f172a}
+.btn.red{background:var(--red)}
+.btn.gray{background:#475569}
+.btn.sm{width:auto;padding:6px 9px;font-size:11.5px;border-radius:7px}
+.btn.edit{background:#dbeafe;color:#1d4ed8}
+.btn.del{background:#fee2e2;color:#dc2626}
+
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.tablewrap{overflow-x:auto;border:1.5px solid #94a3b8;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{
+  background:#e2e8f0;color:#0f172a;font-size:11.5px;font-weight:800;
+  padding:8px 6px;text-align:center;border:1px solid #94a3b8;
+}
+td{
+  padding:7px 6px;border:1px solid #94a3b8;
+  font-size:13px;text-align:center;background:#fff;
+}
+
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.badge.bus{background:#fef3c7;color:#92400e}
+.badge.parent-go{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.badge.present{background:#dcfce7;color:#15803d}
+.badge.absent{background:#f1f5f9;color:#475569}
+
+.alert-box{
+  background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;
+  padding:10px 12px;border-radius:10px;margin-bottom:10px;
+  font-size:13px;font-weight:700;
+}
+
+#toast{
+  position:fixed;bottom:18px;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--navy);color:#fff;padding:10px 16px;
+  border-radius:10px;font-size:13px;font-weight:700;
+  z-index:9999;opacity:0;pointer-events:none;transition:.25s;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.ok{background:var(--green)}
+#toast.err{background:var(--red)}
+
+.hide{display:none!important}
+
+@media print{
+  .no-print{display:none!important}
+  body{background:#fff!important}
+  .wrap{max-width:100%;padding:0}
+  .card{box-shadow:none;border:0;padding:0}
+  .tablewrap{border:1px solid #000}
+  th,td{border:1px solid #000;color:#000}
+}
+
+@media (max-width:780px){
+  .nav-bar{grid-template-columns:repeat(4,1fr)}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-3,.grid-4{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <div style="text-align:center">
+      <div style="font-size:36px">🚌</div>
+      <h2 style="margin:6px 0 2px;font-size:20px" id="loginSchoolTitle">SCHOOL BUS PORTAL</h2>
+      <div style="font-size:12.5px;color:#64748b">Select Login Role</div>
+    </div>
+
+    <div class="role-grid">
+      <button type="button" class="role-btn active" data-role="admin">Admin</button>
+      <button type="button" class="role-btn" data-role="driver">Driver</button>
+      <button type="button" class="role-btn" data-role="parent">Parent</button>
+    </div>
+
+    <!-- Admin Login -->
+    <div id="loginFormAdmin">
+      <div class="field">
+        <label>Admin Password (Default: 1234)</label>
+        <input id="adminPassInput" type="password" placeholder="Enter admin password" value="1234">
+      </div>
+    </div>
+
+    <!-- Driver Login -->
+    <div id="loginFormDriver" class="hide">
+      <div class="field">
+        <label>Select Bus / Driver</label>
+        <select id="loginDriverSelect"></select>
+      </div>
+      <div class="field">
+        <label>Driver PIN / Mobile (Default: 1234)</label>
+        <input id="driverPassInput" type="password" placeholder="Enter PIN or Mobile" value="1234">
+      </div>
+    </div>
+
+    <!-- Parent Login -->
+    <div id="loginFormParent" class="hide">
+      <div class="field">
+        <label>Student Admission No</label>
+        <input id="parentAdmInput" placeholder="e.g. ADM-101">
+      </div>
+      <div class="field">
+        <label>Parent Phone Number</label>
+        <input id="parentPhoneInput" type="tel" placeholder="Enter registered phone">
+      </div>
+    </div>
+
+    <button type="button" class="btn amber" id="btnDoLogin" style="margin-top:6px;font-size:15px">Login</button>
+    <div style="margin-top:10px;font-size:11.5px;color:#64748b;text-align:center">
+      Demo Parent Login: Ad No <strong>ADM-101</strong> / Phone <strong>9447123456</strong>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appShell" class="hide">
+  <header class="app-header no-print">
+    <div class="brand">
+      <div class="brand-badge">🚌</div>
+      <div>
+        <h1 class="brand-title" id="hdrSchoolName">SCHOOL BUS MANAGEMENT</h1>
+        <div class="brand-sub" id="hdrSubInfo">Transport Management System</div>
+      </div>
+    </div>
+    <div class="user-bar">
+      <span class="role-pill" id="hdrRoleBadge">ADMIN</span>
+      <button type="button" class="logout-btn" id="btnLogout">Logout</button>
+    </div>
+  </header>
+
+  <nav class="nav-bar no-print" id="mainNavBar">
+    <button type="button" class="nav-btn active" data-tab="home">Home</button>
+    <button type="button" class="nav-btn" data-tab="students">Students</button>
+    <button type="button" class="nav-btn" data-tab="bus">Bus</button>
+    <button type="button" class="nav-btn" data-tab="route">Bus Route</button>
+    <button type="button" class="nav-btn" data-tab="attendance">Attendance</button>
+    <button type="button" class="nav-btn" data-tab="od">OD Allowance</button>
+    <button type="button" class="nav-btn" data-tab="report">Report</button>
+    <button type="button" class="nav-btn" data-tab="settings">Settings</button>
+  </nav>
+
+  <div class="wrap">
+
+    <!-- 1. HOME -->
+    <section id="tab-home">
+      <div class="kpi-grid no-print">
+        <div class="kpi amber">
+          <div class="kpi-label">Total Buses</div>
+          <div class="kpi-val" id="kpiBuses">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Total Students</div>
+          <div class="kpi-val" id="kpiStudents">0</div>
+        </div>
+        <div class="kpi green">
+          <div class="kpi-label">Going With Parent Today</div>
+          <div class="kpi-val" id="kpiParentPick">0</div>
+        </div>
+        <div class="kpi red">
+          <div class="kpi-label">Total OD Allowance</div>
+          <div class="kpi-val" id="kpiOdTotal">₹0</div>
+        </div>
+      </div>
+
+      <div id="driverAlertBanner" class="alert-box hide no-print"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Bus Fleet &amp; Route Overview</h3>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bus No</th>
+                <th>Reg. No</th>
+                <th>Driver &amp; Cleaner</th>
+                <th>Route / Places</th>
+                <th>Students</th>
+              </tr>
+            </thead>
+            <tbody id="homeBusOverview"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STUDENTS -->
+    <section id="tab-students" class="hide">
+      <div class="card">
+        <div class="card-head">
+          <h3 id="studFormTitle">Student Registration</h3>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Admission No</label>
+            <input id="stAdm" placeholder="ADM-101">
+          </div>
+          <div class="field">
+            <label>Student Name</label>
+            <input id="stName" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label>Class</label>
+            <input id="stClass" placeholder="e.g. 5">
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="field">
+            <label>Division</label>
+            <input id="stDiv" placeholder="e.g. A">
+          </div>
+          <div class="field">
+            <label>Place / Stop</label>
+            <input id="stPlace" placeholder="Boarding place">
+          </div>
+          <div class="field">
+            <label>Assign Bus</label>
+            <select id="stBusSelect"></select>
+          </div>
+          <div class="field">
+            <label>Parent Phone</label>
+            <input id="stPhone" type="tel" placeholder="Mobile number">
+          </div>
+        </div>
+        <div class="btn-row" style="max-width:400px">
+          <button type="button" class="btn green" id="btnSaveStudent">Save Student</button>
+          <button type="button" class="btn gray hide" id="btnCancelStudEdit">Cancel</button>
+        </div>
+      </div>
+
+      <!-- BULK UPLOAD -->
+      <div class="card">
+        <div class="card-head">
+          <h3>Bulk Student Upload (CSV / Paste)</h3>
+          <button type="button" class="btn sm amber" id="btnDownloadSample">Download Sample CSV</button>
+        </div>
+        <div style="font-size:12px;color:#475569;margin-bottom:8px">
+          Format: <strong>AdNo, Name, Class, Division, Place, BusNo, ParentPhone</strong>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Upload CSV File</label>
+            <input type="file" id="bulkCsvFile" accept=".csv,.txt">
+          </div>
+          <div class="field">
+            <label>Or Paste Rows Directly</label>
+            <textarea id="bulkPasteArea" rows="3" placeholder="ADM-102, Fathima, 4, B, Town Junction, Bus 1, 9847000001&#10;ADM-103, Rahul, 6, A, Market Road, Bus 1, 9847000002"></textarea>
+          </div>
+        </div>
+        <button type="button" class="btn" id="btnProcessBulk" style="max-width:240px">Upload Bulk Students</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Registered Students (<span id="studTotalCount">0</span>)</h3>
+          <input id="studSearch" placeholder="Search name / Ad No / place..." style="max-width:240px">
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ad No</th>
+                <th>Name</th>
+                <th>Class &amp; Div</th>
+                <th>Place</th>
+                <th>Bus</th>
+                <th>Parent Phone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BUS -->
+    <section id="tab-bus" class="hide">
+      <div class="card">
+        <div class="card-head">
+          <h3 id="busFormTitle">Add Bus &amp; Details</h3>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Bus Number / Name</label>
+            <input id="bNo" placeholder="e.g. Bus 1">
+          </div>
+          <div class="field">
+            <label>Vehicle Reg. Number</label>
+            <input id="bReg" placeholder="e.g. KL-10-AB-1234">
+          </div>
+          <div class="field">
+            <label>Seat Capacity</label>
+            <input id="bCap" type="number" placeholder="45">
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Driver Name &amp; Phone</label>
+            <input id="bDriver" placeholder="Driver Name - 98470XXXXX">
+          </div>
+          <div class="field">
+            <label>Cleaner Name &amp; Phone</label>
+            <input id="bCleaner" placeholder="Cleaner Name - 98470XXXXX">
+          </div>
+          <div class="field">
+            <label>Places / Route Details</label>
+            <input id="bPlaces" placeholder="Town, Market, Hospital, School">
+          </div>
+        </div>
+        <div class="btn-row" style="max-width:400px">
+          <button type="button" class="btn green" id="btnSaveBus">Save Bus</button>
+          <button type="button" class="btn gray hide" id="btnCancelBusEdit">Cancel</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Bus List</h3>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bus No</th>
+                <th>Reg. No</th>
+                <th>Capacity</th>
+                <th>Driver</th>
+                <th>Cleaner</th>
+                <th>Places / Route Details</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="busTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BUS ROUTE -->
+    <section id="tab-route" class="hide">
+      <div class="card">
+        <div class="card-head">
+          <h3 id="routeFormTitle">Assign Route to Bus</h3>
+        </div>
+        <div class="grid-4">
+          <div class="field">
+            <label>Select Bus</label>
+            <select id="rtBusSelect"></select>
+          </div>
+          <div class="field">
+            <label>Route Name / Code</label>
+            <input id="rtName" placeholder="e.g. Route A - North">
+          </div>
+          <div class="field">
+            <label>Boarding Places / Stops</label>
+            <input id="rtStops" placeholder="Place 1, Place 2, Place 3">
+          </div>
+          <div class="field">
+            <label>Trip Timing</label>
+            <input id="rtTime" placeholder="8:00 AM - 4:30 PM">
+          </div>
+        </div>
+        <div class="btn-row" style="max-width:400px">
+          <button type="button" class="btn green" id="btnSaveRoute">Save Bus Route</button>
+          <button type="button" class="btn gray hide" id="btnCancelRouteEdit">Cancel</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Bus Routes</h3>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bus</th>
+                <th>Route Name</th>
+                <th>Boarding Places / Stops</th>
+                <th>Timing</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="routeTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ATTENDANCE -->
+    <section id="tab-attendance" class="hide">
+      <!-- Parent Quick Self-Mark Card -->
+      <div id="parentMarkCard" class="card hide">
+        <div class="card-head">
+          <h3>Parent Pick-Up / Drop Notification</h3>
+        </div>
+        <div id="parentStudentInfo" style="margin-bottom:10px;font-size:14px"></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Date</label>
+            <input type="date" id="parentAttDate">
+          </div>
+          <div class="field">
+            <label>Note (Optional)</label>
+            <input id="parentAttNote" placeholder="e.g. Evening parent will pick up">
+          </div>
+        </div>
+        <div class="btn-row" style="max-width:460px">
+          <button type="button" class="btn red" id="btnParentGoingWithMe">Parent Taking Student (Notify Driver)</button>
+          <button type="button" class="btn green" id="btnParentUsingBus">Student Going in School Bus</button>
+        </div>
+      </div>
+
+      <!-- Driver / Admin Attendance & Alert View -->
+      <div id="driverAttCard" class="card">
+        <div class="card-head">
+          <h3>Bus Attendance &amp; Parent Pick-up Alerts</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="attBusFilter" style="width:auto"></select>
+            <input type="date" id="attDateInput" style="width:auto">
+          </div>
+        </div>
+
+        <div style="font-size:12.5px;color:#475569;margin-bottom:10px">
+          * Parent marked students appear automatically with <strong>GOING WITH PARENT</strong> badge. Driver daily attendance marking is optional.
+        </div>
+
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ad No</th>
+                <th>Student Name</th>
+                <th>Class &amp; Div</th>
+                <th>Place</th>
+                <th>Parent Status</th>
+                <th>Driver Attendance (Optional)</th>
+              </tr>
+            </thead>
+            <tbody id="attTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OD ALLOWANCE -->
+    <section id="tab-od" class="hide">
+      <div class="card">
+        <div class="card-head">
+          <h3>Add OD Allowance (Extra Trip)</h3>
+        </div>
+        <div class="grid-4">
+          <div class="field">
+            <label>Staff Type</label>
+            <select id="odStaffType">
+              <option value="Driver">Driver</option>
+              <option value="Cleaner">Cleaner</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Driver / Cleaner Name</label>
+            <input id="odStaffName" placeholder="Enter name">
+          </div>
+          <div class="field">
+            <label>Place (Extra Trip Destination)</label>
+            <input id="odPlace" placeholder="Enter place">
+          </div>
+          <div class="field">
+            <label>Fare / Allowance (₹)</label>
+            <input id="odFare" type="number" min="0" step="0.01" placeholder="0.00">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Date</label>
+            <input type="date" id="odDate">
+          </div>
+          <div class="field">
+            <label>Bus &amp; Trip Note</label>
+            <input id="odNote" placeholder="e.g. Bus 1 - Sports Meet Trip">
+          </div>
+        </div>
+        <button type="button" class="btn green" id="btnSaveOd" style="max-width:240px">Save OD Allowance</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>OD Allowance Register</h3>
+          <strong style="color:#15803d">Total: ₹<span id="odSumText">0.00</span></strong>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Role</th>
+                <th>Driver / Cleaner</th>
+                <th>Place</th>
+                <th>Fare (₹)</th>
+                <th>Note</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="odTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. REPORT -->
+    <section id="tab-report" class="hide">
+      <div class="card">
+        <div class="card-head">
+          <h3>Bus-wise Student Report</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+            <select id="repBusSelect" style="width:auto;min-width:170px">
+              <option value="">All Buses</option>
+            </select>
+            <button type="button" class="btn sm amber" onclick="window.print()">Print Report</button>
+          </div>
+        </div>
+
+        <div id="repHeaderSummary" style="margin-bottom:10px;font-size:13.5px;font-weight:700;color:#1e293b"></div>
+
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ad No</th>
+                <th>Student Name</th>
+                <th>Class</th>
+                <th>Division</th>
+                <th>Place / Stop</th>
+                <th>Bus No</th>
+                <th>Parent Phone</th>
+              </tr>
+            </thead>
+            <tbody id="repTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SETTINGS -->
+    <section id="tab-settings" class="hide">
+      <div class="card">
+        <div class="card-head">
+          <h3>School &amp; Login Settings</h3>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>School Name</label>
+            <input id="setSchoolName" placeholder="School Name">
+          </div>
+          <div class="field">
+            <label>Admin Password</label>
+            <input id="setAdminPass" placeholder="1234">
+          </div>
+          <div class="field">
+            <label>Driver Login PIN</label>
+            <input id="setDriverPin" placeholder="1234">
+          </div>
+        </div>
+        <button type="button" class="btn green" id="btnSaveGeneralSet" style="max-width:240px">Save School &amp; Login Settings</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Firebase Cloud Connection</h3>
+        </div>
+        <div style="font-size:12.5px;color:#475569;margin-bottom:10px">
+          Firebase credentials are pre-configured in code and can also be updated here anytime.
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Firebase API Key</label>
+            <input id="fbApiKey" placeholder="AIzaSy...">
+          </div>
+          <div class="field">
+            <label>Project ID</label>
+            <input id="fbProjectId" placeholder="your-project-id">
+          </div>
+          <div class="field">
+            <label>App ID</label>
+            <input id="fbAppId" placeholder="1:123456:web:...">
+          </div>
+        </div>
+        <div class="btn-row" style="max-width:440px">
+          <button type="button" class="btn" id="btnSaveFirebase">Save &amp; Connect Firebase</button>
+          <button type="button" class="btn gray" id="btnTestSync">Sync Now</button>
+        </div>
+        <div id="fbStatusText" style="margin-top:8px;font-size:12.5px;font-weight:700;color:#475569">
+          Status: Connecting to Firebase...
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBhLmFV3UzE0kw4VESTVCVq0Bewkb_c1CI",
+  projectId: "bus-management-d7b10",
+  appId: "1:1043517212226:web:b342fe594d40de95340fdb"
+};
+
+const $ = id => document.getElementById(id);
+const today = () => new Date().toISOString().slice(0,10);
+const uid = p => p + "_" + Date.now() + "_" + Math.random().toString(36).slice(2,5);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let settings = JSON.parse(localStorage.getItem("sb_v2_settings") || '{"schoolName":"ST. MARY\'S PUBLIC SCHOOL","adminPass":"1234","driverPin":"1234"}');
+let fbCfg = JSON.parse(localStorage.getItem("sb_v2_fb") || "null");
+if(!fbCfg || !fbCfg.apiKey || !fbCfg.projectId || !fbCfg.appId){
+  fbCfg = { ...DEFAULT_FIREBASE_CONFIG };
+}
+let buses = JSON.parse(localStorage.getItem("sb_v2_buses") || '[{"id":"b1","busNo":"Bus 1","reg":"KL-10-AB-1234","cap":45,"driver":"Rajan - 9847011223","cleaner":"Mani - 9847099887","places":"Town, Market, Hospital, School"}]');
+let routes = JSON.parse(localStorage.getItem("sb_v2_routes") || '[{"id":"r1","busId":"b1","name":"Route 1 - Town","stops":"Town Junction, Market, Hospital","time":"8:00 AM - 4:30 PM"}]');
+let students = JSON.parse(localStorage.getItem("sb_v2_students") || '[{"id":"s1","adm":"ADM-101","name":"Aryan Menon","cls":"5","div":"A","place":"Town Junction","busId":"b1","phone":"9447123456"}]');
+let attendance = JSON.parse(localStorage.getItem("sb_v2_att") || '{}');
+let ods = JSON.parse(localStorage.getItem("sb_v2_od") || '[]');
+
+let currentSession = JSON.parse(sessionStorage.getItem("sb_v2_session") || "null");
+let selectedLoginRole = "admin";
+let editStudId = "", editBusId = "", editRouteId = "";
+let db = null, cloudConnected = false;
+
+let toastTmr;
+function toast(msg, type="ok"){
+  const el = $("toast");
+  el.textContent = msg;
+  el.className = "show " + type;
+  clearTimeout(toastTmr);
+  toastTmr = setTimeout(() => el.className = "", 2500);
+}
+
+async function initFirebase(){
+  if(!fbCfg.apiKey || !fbCfg.projectId || !fbCfg.appId) return;
+  try{
+    const app = initializeApp({
+      apiKey: fbCfg.apiKey,
+      authDomain: `${fbCfg.projectId}.firebaseapp.com`,
+      projectId: fbCfg.projectId,
+      appId: fbCfg.appId
+    }, "school_bus_" + fbCfg.projectId);
+    const auth = getAuth(app);
+    await signInAnonymously(auth);
+    db = getFirestore(app);
+    cloudConnected = true;
+    $("fbStatusText").textContent = "Status: Connected to Firebase (" + fbCfg.projectId + ")";
+    $("fbStatusText").style.color = "#15803d";
+    await pullFromCloud();
+  }catch(e){
+    cloudConnected = false;
+    $("fbStatusText").textContent = "Status: Firebase connection failed (Using Local Storage)";
+    $("fbStatusText").style.color = "#dc2626";
+  }
+}
+
+async function pushToCloud(){
+  localStorage.setItem("sb_v2_settings", JSON.stringify(settings));
+  localStorage.setItem("sb_v2_buses", JSON.stringify(buses));
+  localStorage.setItem("sb_v2_routes", JSON.stringify(routes));
+  localStorage.setItem("sb_v2_students", JSON.stringify(students));
+  localStorage.setItem("sb_v2_att", JSON.stringify(attendance));
+  localStorage.setItem("sb_v2_od", JSON.stringify(ods));
+  if(!cloudConnected || !db) return;
+  try{
+    await setDoc(doc(db, "school_bus_system", "main_state"), {
+      settings, buses, routes, students, attendance, ods, updatedAt: Date.now()
+    }, { merge: true });
+  }catch(e){}
+}
+
+async function pullFromCloud(){
+  if(!cloudConnected || !db) return;
+  try{
+    const snap = await getDoc(doc(db, "school_bus_system", "main_state"));
+    if(snap.exists()){
+      const d = snap.data();
+      if(d.settings) settings = d.settings;
+      if(d.buses) buses = d.buses;
+      if(d.routes) routes = d.routes;
+      if(d.students) students = d.students;
+      if(d.attendance) attendance = d.attendance;
+      if(d.ods) ods = d.ods;
+      localStorage.setItem("sb_v2_settings", JSON.stringify(settings));
+      localStorage.setItem("sb_v2_buses", JSON.stringify(buses));
+      localStorage.setItem("sb_v2_routes", JSON.stringify(routes));
+      localStorage.setItem("sb_v2_students", JSON.stringify(students));
+      localStorage.setItem("sb_v2_att", JSON.stringify(attendance));
+      localStorage.setItem("sb_v2_od", JSON.stringify(ods));
+      renderAll();
+    }
+  }catch(e){}
+}
+
+/* Login Logic */
+function populateLoginDrivers(){
+  $("loginDriverSelect").innerHTML = buses.map(b =>
+    `<option value="${esc(b.id)}">${esc(b.busNo)} — ${esc(b.driver || "Driver")}</option>`
+  ).join("");
+}
+
+document.querySelectorAll(".role-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedLoginRole = btn.dataset.role;
+    document.querySelectorAll(".role-btn").forEach(b => b.classList.toggle("active", b === btn));
+    $("loginFormAdmin").classList.toggle("hide", selectedLoginRole !== "admin");
+    $("loginFormDriver").classList.toggle("hide", selectedLoginRole !== "driver");
+    $("loginFormParent").classList.toggle("hide", selectedLoginRole !== "parent");
+  });
+});
+
+$("btnDoLogin").addEventListener("click", () => {
+  if(selectedLoginRole === "admin"){
+    if($("adminPassInput").value !== settings.adminPass){
+      toast("Wrong Admin Password", "err"); return;
+    }
+    currentSession = { role: "admin", label: "ADMIN" };
+  }else if(selectedLoginRole === "driver"){
+    const busId = $("loginDriverSelect").value;
+    const bus = buses.find(b => b.id === busId);
+    if(!bus){ toast("Select a bus", "err"); return; }
+    if($("driverPassInput").value !== settings.driverPin && !$("driverPassInput").value){
+      toast("Enter Driver PIN", "err"); return;
+    }
+    currentSession = { role: "driver", busId: bus.id, label: `DRIVER (${bus.busNo})` };
+  }else{
+    const adm = $("parentAdmInput").value.trim().toLowerCase();
+    const ph = $("parentPhoneInput").value.trim();
+    const st = students.find(s => s.adm.toLowerCase() === adm && s.phone === ph);
+    if(!st){ toast("Admission No or Phone not matching", "err"); return; }
+    currentSession = { role: "parent", studentId: st.id, label: `PARENT (${st.name})` };
+  }
+  sessionStorage.setItem("sb_v2_session", JSON.stringify(currentSession));
+  applySessionUI();
+});
+
+$("btnLogout").addEventListener("click", () => {
+  currentSession = null;
+  sessionStorage.removeItem("sb_v2_session");
+  $("appShell").classList.add("hide");
+  $("loginScreen").classList.remove("hide");
+});
+
+function switchTab(tab){
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  ["home","students","bus","route","attendance","od","report","settings"].forEach(t => {
+    $("tab-" + t).classList.toggle("hide", t !== tab);
+  });
+  renderAll();
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+function applySessionUI(){
+  if(!currentSession){
+    $("loginScreen").classList.remove("hide");
+    $("appShell").classList.add("hide");
+    populateLoginDrivers();
+    return;
+  }
+  $("loginScreen").classList.add("hide");
+  $("appShell").classList.remove("hide");
+  $("hdrRoleBadge").textContent = currentSession.label;
+
+  const allowed = {
+    admin: ["home","students","bus","route","attendance","od","report","settings"],
+    driver: ["home","attendance","od","report"],
+    parent: ["home","attendance"]
+  }[currentSession.role] || ["home"];
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("hide", !allowed.includes(btn.dataset.tab));
+  });
+
+  if(currentSession.role === "parent"){
+    switchTab("attendance");
+  }else{
+    switchTab("home");
+  }
+}
+
+/* Students CRUD & Bulk */
+function resetStudForm(){
+  editStudId = "";
+  $("studFormTitle").textContent = "Student Registration";
+  $("stAdm").value = ""; $("stName").value = ""; $("stClass").value = "";
+  $("stDiv").value = ""; $("stPlace").value = ""; $("stPhone").value = "";
+  $("btnSaveStudent").textContent = "Save Student";
+  $("btnCancelStudEdit").classList.add("hide");
+}
+$("btnCancelStudEdit").addEventListener("click", resetStudForm);
+
+$("btnSaveStudent").addEventListener("click", async () => {
+  const adm = $("stAdm").value.trim();
+  const name = $("stName").value.trim();
+  const cls = $("stClass").value.trim();
+  const div = $("stDiv").value.trim();
+  const place = $("stPlace").value.trim();
+  const busId = $("stBusSelect").value;
+  const phone = $("stPhone").value.trim();
+  if(!adm || !name){ toast("Enter Admission No and Name", "err"); return; }
+
+  const obj = { id: editStudId || uid("st"), adm, name, cls, div, place, busId, phone };
+  if(editStudId) students = students.map(s => s.id === editStudId ? obj : s);
+  else students.push(obj);
+  resetStudForm();
+  await pushToCloud();
+  renderAll();
+  toast("Student Saved");
+});
+
+$("studSearch").addEventListener("input", renderAll);
+
+$("studTableBody").addEventListener("click", async e => {
+  const ed = e.target.closest("[data-edit-st]");
+  if(ed){
+    const s = students.find(x => x.id === ed.dataset.editSt);
+    if(!s) return;
+    editStudId = s.id;
+    $("studFormTitle").textContent = "Edit Student";
+    $("stAdm").value = s.adm; $("stName").value = s.name; $("stClass").value = s.cls;
+    $("stDiv").value = s.div; $("stPlace").value = s.place;
+    $("stBusSelect").value = s.busId; $("stPhone").value = s.phone;
+    $("btnSaveStudent").textContent = "Update Student";
+    $("btnCancelStudEdit").classList.remove("hide");
+    return;
+  }
+  const dl = e.target.closest("[data-del-st]");
+  if(dl && confirm("Delete this student?")){
+    students = students.filter(x => x.id !== dl.dataset.delSt);
+    await pushToCloud();
+    renderAll();
+    toast("Student Deleted");
+  }
+});
+
+/* Bulk Upload */
+$("btnDownloadSample").addEventListener("click", () => {
+  const csv = "AdNo,Name,Class,Division,Place,BusNo,ParentPhone\nADM-105,Anand K,5,A,Town Junction,Bus 1,9847111222\nADM-106,Meera S,6,B,Market Road,Bus 1,9847333444";
+  const blob = new Blob([csv], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "students_bulk_sample.csv";
+  a.click();
+});
+
+$("bulkCsvFile").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = ev => { $("bulkPasteArea").value = ev.target.result; };
+  r.readAsText(f);
+});
+
+$("btnProcessBulk").addEventListener("click", async () => {
+  const raw = $("bulkPasteArea").value.trim();
+  if(!raw){ toast("Upload a CSV or paste student rows", "err"); return; }
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let added = 0;
+  lines.forEach((line, idx) => {
+    const cols = line.split(",").map(c => c.trim());
+    if(idx === 0 && cols[0].toLowerCase().includes("ad")) return;
+    if(cols.length < 2) return;
+    const [adm, name, cls="", div="", place="", busName="", phone=""] = cols;
+    const matchedBus = buses.find(b => b.busNo.toLowerCase() === busName.toLowerCase()) || buses[0];
+    students.push({
+      id: uid("st"), adm, name, cls, div, place,
+      busId: matchedBus ? matchedBus.id : "", phone
+    });
+    added++;
+  });
+  $("bulkPasteArea").value = "";
+  await pushToCloud();
+  renderAll();
+  toast(`${added} Students Uploaded Successfully`);
+});
+
+/* Bus CRUD */
+function resetBusForm(){
+  editBusId = "";
+  $("busFormTitle").textContent = "Add Bus & Details";
+  $("bNo").value = ""; $("bReg").value = ""; $("bCap").value = "";
+  $("bDriver").value = ""; $("bCleaner").value = ""; $("bPlaces").value = "";
+  $("btnSaveBus").textContent = "Save Bus";
+  $("btnCancelBusEdit").classList.add("hide");
+}
+$("btnCancelBusEdit").addEventListener("click", resetBusForm);
+
+$("btnSaveBus").addEventListener("click", async () => {
+  const busNo = $("bNo").value.trim();
+  const reg = $("bReg").value.trim();
+  const cap = Number($("bCap").value) || 0;
+  const driver = $("bDriver").value.trim();
+  const cleaner = $("bCleaner").value.trim();
+  const places = $("bPlaces").value.trim();
+  if(!busNo){ toast("Enter Bus Number", "err"); return; }
+
+  const obj = { id: editBusId || uid("b"), busNo, reg, cap, driver, cleaner, places };
+  if(editBusId) buses = buses.map(b => b.id === editBusId ? obj : b);
+  else buses.push(obj);
+  resetBusForm();
+  await pushToCloud();
+  renderAll();
+  toast("Bus Details Saved");
+});
+
+$("busTableBody").addEventListener("click", async e => {
+  const ed = e.target.closest("[data-edit-b]");
+  if(ed){
+    const b = buses.find(x => x.id === ed.dataset.editB);
+    if(!b) return;
+    editBusId = b.id;
+    $("busFormTitle").textContent = "Edit Bus";
+    $("bNo").value = b.busNo; $("bReg").value = b.reg; $("bCap").value = b.cap;
+    $("bDriver").value = b.driver; $("bCleaner").value = b.cleaner; $("bPlaces").value = b.places;
+    $("btnSaveBus").textContent = "Update Bus";
+    $("btnCancelBusEdit").classList.remove("hide");
+    return;
+  }
+  const dl = e.target.closest("[data-del-b]");
+  if(dl && confirm("Delete this bus?")){
+    buses = buses.filter(x => x.id !== dl.dataset.delB);
+    await pushToCloud();
+    renderAll();
+    toast("Bus Deleted");
+  }
+});
+
+/* Bus Route CRUD */
+function resetRouteForm(){
+  editRouteId = "";
+  $("routeFormTitle").textContent = "Assign Route to Bus";
+  $("rtName").value = ""; $("rtStops").value = ""; $("rtTime").value = "";
+  $("btnSaveRoute").textContent = "Save Bus Route";
+  $("btnCancelRouteEdit").classList.add("hide");
+}
+$("btnCancelRouteEdit").addEventListener("click", resetRouteForm);
+
+$("btnSaveRoute").addEventListener("click", async () => {
+  const busId = $("rtBusSelect").value;
+  const name = $("rtName").value.trim();
+  const stops = $("rtStops").value.trim();
+  const time = $("rtTime").value.trim();
+  if(!busId || !name){ toast("Select Bus and Enter Route Name", "err"); return; }
+
+  const obj = { id: editRouteId || uid("rt"), busId, name, stops, time };
+  if(editRouteId) routes = routes.map(r => r.id === editRouteId ? obj : r);
+  else routes.push(obj);
+  resetRouteForm();
+  await pushToCloud();
+  renderAll();
+  toast("Bus Route Saved");
+});
+
+$("routeTableBody").addEventListener("click", async e => {
+  const ed = e.target.closest("[data-edit-rt]");
+  if(ed){
+    const r = routes.find(x => x.id === ed.dataset.editRt);
+    if(!r) return;
+    editRouteId = r.id;
+    $("routeFormTitle").textContent = "Edit Bus Route";
+    $("rtBusSelect").value = r.busId; $("rtName").value = r.name;
+    $("rtStops").value = r.stops; $("rtTime").value = r.time;
+    $("btnSaveRoute").textContent = "Update Route";
+    $("btnCancelRouteEdit").classList.remove("hide");
+    return;
+  }
+  const dl = e.target.closest("[data-del-rt]");
+  if(dl && confirm("Delete this route?")){
+    routes = routes.filter(x => x.id !== dl.dataset.delRt);
+    await pushToCloud();
+    renderAll();
+    toast("Route Deleted");
+  }
+});
+
+/* Attendance (Parent Mark + Optional Driver Mark) */
+function getAttRecord(dateStr, studId){
+  if(!attendance[dateStr]) attendance[dateStr] = {};
+  if(!attendance[dateStr][studId]) attendance[dateStr][studId] = { parentPick: false, note: "", driverStatus: "" };
+  return attendance[dateStr][studId];
+}
+
+$("btnParentGoingWithMe").addEventListener("click", async () => {
+  if(!currentSession || currentSession.role !== "parent") return;
+  const d = $("parentAttDate").value || today();
+  const rec = getAttRecord(d, currentSession.studentId);
+  rec.parentPick = true;
+  rec.note = $("parentAttNote").value.trim();
+  await pushToCloud();
+  renderAll();
+  toast("Marked: Parent Taking Student (Driver Notified)");
+});
+
+$("btnParentUsingBus").addEventListener("click", async () => {
+  if(!currentSession || currentSession.role !== "parent") return;
+  const d = $("parentAttDate").value || today();
+  const rec = getAttRecord(d, currentSession.studentId);
+  rec.parentPick = false;
+  rec.note = "";
+  await pushToCloud();
+  renderAll();
+  toast("Updated: Student Travelling in Bus");
+});
+
+$("attDateInput").addEventListener("change", renderAll);
+$("attBusFilter").addEventListener("change", renderAll);
+
+$("attTableBody").addEventListener("click", async e => {
+  const btn = e.target.closest("[data-drv-att]");
+  if(!btn) return;
+  const studId = btn.dataset.studId;
+  const status = btn.dataset.drvAtt;
+  const d = $("attDateInput").value || today();
+  const rec = getAttRecord(d, studId);
+  rec.driverStatus = rec.driverStatus === status ? "" : status;
+  await pushToCloud();
+  renderAll();
+  toast("Attendance Updated");
+});
+
+/* OD Allowance */
+$("btnSaveOd").addEventListener("click", async () => {
+  const role = $("odStaffType").value;
+  const name = $("odStaffName").value.trim();
+  const place = $("odPlace").value.trim();
+  const fare = Number($("odFare").value) || 0;
+  const date = $("odDate").value || today();
+  const note = $("odNote").value.trim();
+  if(!name || !place || fare <= 0){ toast("Enter Name, Place, and Fare", "err"); return; }
+
+  ods.unshift({ id: uid("od"), role, name, place, fare, date, note });
+  $("odStaffName").value = ""; $("odPlace").value = ""; $("odFare").value = ""; $("odNote").value = "";
+  await pushToCloud();
+  renderAll();
+  toast("OD Allowance Saved");
+});
+
+$("odTableBody").addEventListener("click", async e => {
+  const dl = e.target.closest("[data-del-od]");
+  if(dl && confirm("Delete this OD entry?")){
+    ods = ods.filter(x => x.id !== dl.dataset.delOd);
+    await pushToCloud();
+    renderAll();
+    toast("OD Entry Deleted");
+  }
+});
+
+/* Report Filter */
+$("repBusSelect").addEventListener("change", renderAll);
+
+/* Settings */
+$("btnSaveGeneralSet").addEventListener("click", async () => {
+  settings.schoolName = $("setSchoolName").value.trim() || "SCHOOL BUS MANAGEMENT";
+  settings.adminPass = $("setAdminPass").value.trim() || "1234";
+  settings.driverPin = $("setDriverPin").value.trim() || "1234";
+  await pushToCloud();
+  renderAll();
+  toast("Settings Saved");
+});
+
+$("btnSaveFirebase").addEventListener("click", async () => {
+  fbCfg = {
+    apiKey: $("fbApiKey").value.trim(),
+    projectId: $("fbProjectId").value.trim(),
+    appId: $("fbAppId").value.trim()
+  };
+  localStorage.setItem("sb_v2_fb", JSON.stringify(fbCfg));
+  await initFirebase();
+  await pushToCloud();
+  toast("Firebase Config Saved");
+});
+
+$("btnTestSync").addEventListener("click", async () => {
+  await pullFromCloud();
+  await pushToCloud();
+  toast(cloudConnected ? "Synced with Firebase" : "Firebase not connected", cloudConnected ? "ok" : "err");
+});
+
+/* Main Render */
+function renderAll(){
+  $("hdrSchoolName").textContent = settings.schoolName;
+  $("loginSchoolTitle").textContent = settings.schoolName;
+  $("setSchoolName").value = settings.schoolName;
+  $("setAdminPass").value = settings.adminPass;
+  $("setDriverPin").value = settings.driverPin;
+  $("fbApiKey").value = fbCfg.apiKey;
+  $("fbProjectId").value = fbCfg.projectId;
+  $("fbAppId").value = fbCfg.appId;
+
+  const dToday = $("attDateInput").value || today();
+  const dayAtt = attendance[dToday] || {};
+  const parentPickCount = Object.values(dayAtt).filter(x => x.parentPick).length;
+  const totalOd = ods.reduce((s, o) => s + (Number(o.fare) || 0), 0);
+
+  $("kpiBuses").textContent = buses.length;
+  $("kpiStudents").textContent = students.length;
+  $("kpiParentPick").textContent = parentPickCount;
+  $("kpiOdTotal").textContent = "₹" + totalOd.toFixed(2);
+
+  const alertBanner = $("driverAlertBanner");
+  const targetBusId = currentSession?.role === "driver" ? currentSession.busId : "";
+  const pickedStudents = students.filter(s => dayAtt[s.id]?.parentPick && (!targetBusId || s.busId === targetBusId));
+  if(pickedStudents.length){
+    alertBanner.classList.remove("hide");
+    alertBanner.innerHTML = `⚠️ Parent Pick-Up Alert (${dToday}): ` +
+      pickedStudents.map(s => `${esc(s.name)} (${esc(s.adm)})`).join(", ") + " — Going with Parent!";
+  }else{
+    alertBanner.classList.add("hide");
+  }
+
+  $("homeBusOverview").innerHTML = buses.length ? buses.map(b => {
+    const bRoutes = routes.filter(r => r.busId === b.id).map(r => r.name).join(", ");
+    const stCount = students.filter(s => s.busId === b.id).length;
+    return `<tr>
+      <td><span class="badge bus">${esc(b.busNo)}</span></td>
+      <td><strong>${esc(b.reg)}</strong></td>
+      <td>D: ${esc(b.driver || "-")}<br><small>C: ${esc(b.cleaner || "-")}</small></td>
+      <td>${esc(bRoutes || b.places || "-")}</td>
+      <td><strong>${stCount} / ${b.cap}</strong></td>
+    </tr>`;
+  }).join("") : '<tr><td colspan="5">No buses added</td></tr>';
+
+  const busOpts = buses.map(b => `<option value="${esc(b.id)}">${esc(b.busNo)} (${esc(b.reg)})</option>`).join("");
+  $("stBusSelect").innerHTML = busOpts || '<option value="">-- Add Bus --</option>';
+  $("rtBusSelect").innerHTML = busOpts || '<option value="">-- Add Bus --</option>';
+
+  const curAttBus = currentSession?.role === "driver" ? currentSession.busId : $("attBusFilter").value;
+  $("attBusFilter").innerHTML = (currentSession?.role === "driver" ? "" : '<option value="">All Buses</option>') + busOpts;
+  if(curAttBus) $("attBusFilter").value = curAttBus;
+
+  const curRepBus = currentSession?.role === "driver" ? currentSession.busId : $("repBusSelect").value;
+  $("repBusSelect").innerHTML = (currentSession?.role === "driver" ? "" : '<option value="">All Buses</option>') + busOpts;
+  if(curRepBus) $("repBusSelect").value = curRepBus;
+
+  const q = $("studSearch").value.trim().toLowerCase();
+  const filteredStuds = students.filter(s =>
+    !q || s.name.toLowerCase().includes(q) || s.adm.toLowerCase().includes(q) || s.place.toLowerCase().includes(q)
+  );
+  $("studTotalCount").textContent = filteredStuds.length;
+  $("studTableBody").innerHTML = filteredStuds.length ? filteredStuds.map(s => {
+    const b = buses.find(x => x.id === s.busId);
+    return `<tr>
+      <td><strong>${esc(s.adm)}</strong></td>
+      <td>${esc(s.name)}</td>
+      <td>${esc(s.cls)} - ${esc(s.div)}</td>
+      <td>${esc(s.place)}</td>
+      <td><span class="badge bus">${b ? esc(b.busNo) : "-"}</span></td>
+      <td>${esc(s.phone)}</td>
+      <td>
+        <button class="btn sm edit" data-edit-st="${esc(s.id)}">Edit</button>
+        <button class="btn sm del" data-del-st="${esc(s.id)}">Del</button>
+      </td>
+    </tr>`;
+  }).join("") : '<tr><td colspan="7">No students found</td></tr>';
+
+  $("busTableBody").innerHTML = buses.length ? buses.map(b => `<tr>
+    <td><strong>${esc(b.busNo)}</strong></td>
+    <td>${esc(b.reg)}</td>
+    <td>${b.cap}</td>
+    <td>${esc(b.driver)}</td>
+    <td>${esc(b.cleaner)}</td>
+    <td>${esc(b.places)}</td>
+    <td>
+      <button class="btn sm edit" data-edit-b="${esc(b.id)}">Edit</button>
+      <button class="btn sm del" data-del-b="${esc(b.id)}">Del</button>
+    </td>
+  </tr>`).join("") : '<tr><td colspan="7">No buses added</td></tr>';
+
+  $("routeTableBody").innerHTML = routes.length ? routes.map(r => {
+    const b = buses.find(x => x.id === r.busId);
+    return `<tr>
+      <td><span class="badge bus">${b ? esc(b.busNo) : "-"}</span></td>
+      <td><strong>${esc(r.name)}</strong></td>
+      <td>${esc(r.stops)}</td>
+      <td>${esc(r.time)}</td>
+      <td>
+        <button class="btn sm edit" data-edit-rt="${esc(r.id)}">Edit</button>
+        <button class="btn sm del" data-del-rt="${esc(r.id)}">Del</button>
+      </td>
+    </tr>`;
+  }).join("") : '<tr><td colspan="5">No routes added</td></tr>';
+
+  if(currentSession?.role === "parent"){
+    $("parentMarkCard").classList.remove("hide");
+    $("driverAttCard").classList.add("hide");
+    const st = students.find(s => s.id === currentSession.studentId);
+    const b = st ? buses.find(x => x.id === st.busId) : null;
+    const pDate = $("parentAttDate").value || today();
+    const rec = st ? getAttRecord(pDate, st.id) : { parentPick: false };
+    $("parentStudentInfo").innerHTML = st
+      ? `Student: <strong>${esc(st.name)}</strong> (${esc(st.adm)}) • Class <strong>${esc(st.cls)}-${esc(st.div)}</strong> • Bus: <strong>${b ? esc(b.busNo) : "-"}</strong><br>
+         Current Status (${pDate}): ${rec.parentPick ? '<span class="badge parent-go">GOING WITH PARENT</span>' : '<span class="badge present">TRAVELLING IN BUS</span>'}`
+      : "Student record not found";
+  }else{
+    $("parentMarkCard").classList.add("hide");
+    $("driverAttCard").classList.remove("hide");
+    const attBus = $("attBusFilter").value;
+    const attStuds = students.filter(s => !attBus || s.busId === attBus);
+    $("attTableBody").innerHTML = attStuds.length ? attStuds.map(s => {
+      const rec = getAttRecord(dToday, s.id);
+      return `<tr>
+        <td><strong>${esc(s.adm)}</strong></td>
+        <td>${esc(s.name)}</td>
+        <td>${esc(s.cls)} - ${esc(s.div)}</td>
+        <td>${esc(s.place)}</td>
+        <td>${rec.parentPick
+          ? `<span class="badge parent-go">GOING WITH PARENT</span>${rec.note ? `<br><small>${esc(rec.note)}</small>` : ""}`
+          : '<span class="badge present">BUS</span>'}</td>
+        <td>
+          <button type="button" class="btn sm ${rec.driverStatus === "Present" ? "green" : "gray"}" data-stud-id="${esc(s.id)}" data-drv-att="Present">Present</button>
+          <button type="button" class="btn sm ${rec.driverStatus === "Absent" ? "red" : "gray"}" data-stud-id="${esc(s.id)}" data-drv-att="Absent">Absent</button>
+        </td>
+      </tr>`;
+    }).join("") : '<tr><td colspan="6">No students in this bus</td></tr>';
+  }
+
+  $("odSumText").textContent = totalOd.toFixed(2);
+  $("odTableBody").innerHTML = ods.length ? ods.map(o => `<tr>
+    <td>${esc(o.date)}</td>
+    <td><span class="badge bus">${esc(o.role)}</span></td>
+    <td><strong>${esc(o.name)}</strong></td>
+    <td>${esc(o.place)}</td>
+    <td><strong style="color:#15803d">₹${Number(o.fare).toFixed(2)}</strong></td>
+    <td>${esc(o.note || "-")}</td>
+    <td><button class="btn sm del" data-del-od="${esc(o.id)}">Del</button></td>
+  </tr>`).join("") : '<tr><td colspan="7">No OD allowance records</td></tr>';
+
+  const repBusId = $("repBusSelect").value;
+  const repStuds = students.filter(s => !repBusId || s.busId === repBusId);
+  const selBusObj = buses.find(b => b.id === repBusId);
+  $("repHeaderSummary").textContent = selBusObj
+    ? `Bus: ${selBusObj.busNo} (${selBusObj.reg}) • Driver: ${selBusObj.driver} • Total Students: ${repStuds.length}`
+    : `All Buses • Total Students: ${repStuds.length}`;
+
+  $("repTableBody").innerHTML = repStuds.length ? repStuds.map(s => {
+    const b = buses.find(x => x.id === s.busId);
+    return `<tr>
+      <td><strong>${esc(s.adm)}</strong></td>
+      <td>${esc(s.name)}</td>
+      <td>${esc(s.cls)}</td>
+      <td>${esc(s.div)}</td>
+      <td>${esc(s.place)}</td>
+      <td>${b ? esc(b.busNo) : "-"}</td>
+      <td>${esc(s.phone)}</td>
+    </tr>`;
+  }).join("") : '<tr><td colspan="7">No students found for selected bus</td></tr>';
+}
+
+$("attDateInput").value = today();
+$("parentAttDate").value = today();
+$("odDate").value = today();
+
+await initFirebase();
+applySessionUI();
+renderAll();
+</script>
+</body>
+</html>
