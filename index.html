@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -71,7 +71,7 @@ body{
 }
 .login-card input,
 .login-card select{
-  background:rgba(255,255,255,0.72);
+  background:rgba(255,255,255,0.78);
   color:#1e2611;
   border-color:rgba(255,255,255,0.75);
 }
@@ -94,7 +94,7 @@ body{
 }
 .role-btn.active{
   border-color:#e4f2a8;
-  background:rgba(99,117,56,0.82);
+  background:rgba(99,117,56,0.85);
   color:#ffffff;
 }
 
@@ -222,6 +222,16 @@ body{
   font-size:12px;
   color:#e7f0ce;
 }
+.sync-badge{
+  font-size:11.5px;
+  font-weight:800;
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.2);
+  color:#fff;
+}
+.sync-badge.ok{background:#2e7d32;color:#fff}
+.sync-badge.err{background:#c62828;color:#fff}
 
 .wrap{
   max-width:1120px;
@@ -230,7 +240,6 @@ body{
   padding:14px 12px 48px;
 }
 
-/* Colourful Cards */
 .card{
   background:var(--sage-card);
   backdrop-filter:blur(3px);
@@ -252,7 +261,6 @@ body{
 }
 .card-head h3{margin:0;font-size:15.5px;font-weight:800;color:var(--olive-dark)}
 
-/* Sub-tabs inside Report */
 .subtabs{
   display:flex;
   gap:8px;
@@ -436,7 +444,6 @@ td{
       <button type="button" class="role-btn" data-role="parent">Parent</button>
     </div>
 
-    <!-- Admin Login -->
     <div id="loginFormAdmin">
       <div class="field">
         <label>Admin Password</label>
@@ -444,7 +451,6 @@ td{
       </div>
     </div>
 
-    <!-- Driver Login -->
     <div id="loginFormDriver" class="hide">
       <div class="field">
         <label>Select Bus / Driver</label>
@@ -456,7 +462,6 @@ td{
       </div>
     </div>
 
-    <!-- Parent Login -->
     <div id="loginFormParent" class="hide">
       <div class="field">
         <label>Student Admission No</label>
@@ -515,6 +520,7 @@ td{
         <h1 class="topbar-title" id="pageHeading">Home Dashboard</h1>
         <div class="topbar-sub" id="pageSubHeading">School Bus Fleet &amp; Transport Overview</div>
       </div>
+      <div id="cloudStatus" class="sync-badge">Connecting...</div>
     </header>
 
     <div class="wrap">
@@ -542,7 +548,6 @@ td{
 
         <div id="driverAlertBanner" class="alert-box hide no-print"></div>
 
-        <!-- School Full Address Card on Home -->
         <div class="card warm no-print">
           <div class="card-head">
             <h3>School Details &amp; Full Address</h3>
@@ -628,7 +633,6 @@ td{
           </div>
         </div>
 
-        <!-- BULK UPLOAD -->
         <div class="card warm">
           <div class="card-head">
             <h3>Bulk Student Upload (CSV / Paste)</h3>
@@ -644,7 +648,7 @@ td{
             </div>
             <div class="field">
               <label>Or Paste Rows Directly</label>
-              <textarea id="bulkPasteArea" rows="3" placeholder="ADM-102, Fathima, 4, B, Town Junction, Bus 1, 9847000001&#10;ADM-103, Rahul, 6, A, Market Road, Bus 1, 9847000002"></textarea>
+              <textarea id="bulkPasteArea" rows="3" placeholder="ADM-102, Fathima, 4, B, Town Junction, Bus 1, 9847000001"></textarea>
             </div>
           </div>
           <button type="button" class="btn" id="btnProcessBulk" style="max-width:240px">Upload Bulk Students</button>
@@ -819,11 +823,9 @@ td{
               <input type="date" id="attDateInput" style="width:auto">
             </div>
           </div>
-
           <div style="font-size:12.5px;color:#475569;margin-bottom:10px">
             * Parent marked students appear automatically with <strong>GOING WITH PARENT</strong> badge. Driver daily attendance marking is optional.
           </div>
-
           <div class="tablewrap">
             <table>
               <thead>
@@ -906,14 +908,13 @@ td{
         </div>
       </section>
 
-      <!-- 7. REPORT WITH SUB-TABS -->
+      <!-- 7. REPORT -->
       <section id="tab-report" class="hide">
         <div class="subtabs no-print">
           <button type="button" class="subtab-btn active" data-subtab="rep-bus">🚌 Bus Students</button>
           <button type="button" class="subtab-btn" data-subtab="rep-od">💰 OD Allowance Report</button>
         </div>
 
-        <!-- Sub-tab 1: Bus Students Report -->
         <div id="subtab-rep-bus" class="card mint">
           <div class="card-head">
             <h3>Bus-wise Student Report</h3>
@@ -924,13 +925,11 @@ td{
               <button type="button" class="btn sm amber" onclick="window.print()">Print Report</button>
             </div>
           </div>
-
           <div class="report-banner">
             <div style="font-size:15px;font-weight:800" id="repBusSchoolName"></div>
             <div style="font-size:12.5px;margin-top:2px" id="repBusSchoolAddr"></div>
             <div style="font-size:13px;font-weight:700;margin-top:6px;color:#2f3b18" id="repHeaderSummary"></div>
           </div>
-
           <div class="tablewrap">
             <table>
               <thead>
@@ -949,13 +948,11 @@ td{
           </div>
         </div>
 
-        <!-- Sub-tab 2: OD Allowance Report + Quick Add -->
         <div id="subtab-rep-od" class="card warm hide">
           <div class="card-head">
             <h3>OD Allowance Report (Add &amp; View Travellers)</h3>
             <button type="button" class="btn sm amber no-print" onclick="window.print()">Print OD Report</button>
           </div>
-
           <div class="report-banner">
             <div style="font-size:15px;font-weight:800" id="repOdSchoolName"></div>
             <div style="font-size:12.5px;margin-top:2px" id="repOdSchoolAddr"></div>
@@ -963,7 +960,6 @@ td{
               Total OD Allowance: ₹<span id="repOdTotal">0.00</span>
             </div>
           </div>
-
           <div class="grid-4 no-print" style="margin-bottom:8px">
             <div class="field">
               <label>Driver / Cleaner</label>
@@ -996,7 +992,6 @@ td{
             </div>
           </div>
           <button type="button" class="btn green no-print" id="btnAddFromOdReport" style="max-width:260px;margin-bottom:12px">Add to OD Allowance Report</button>
-
           <div class="tablewrap">
             <table>
               <thead>
@@ -1070,12 +1065,13 @@ td{
 <div id="toast"></div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBhLmFV3UzE0kw4VESTVCVq0Bewkb_c1CI",
+  authDomain: "bus-management-d7b10.firebaseapp.com",
   projectId: "bus-management-d7b10",
   appId: "1:1043517212226:web:b342fe594d40de95340fdb"
 };
@@ -1107,7 +1103,7 @@ let currentSession = JSON.parse(sessionStorage.getItem("sb_v4_session") || "null
 let selectedLoginRole = "admin";
 let activeSubTab = "rep-bus";
 let editStudId = "", editBusId = "", editRouteId = "";
-let db = null, cloudConnected = false;
+let db = null, cloudReady = false;
 
 let toastTmr;
 function toast(msg, type="ok"){
@@ -1115,7 +1111,14 @@ function toast(msg, type="ok"){
   el.textContent = msg;
   el.className = "show " + type;
   clearTimeout(toastTmr);
-  toastTmr = setTimeout(() => el.className = "", 2500);
+  toastTmr = setTimeout(() => el.className = "", 2800);
+}
+
+function setSyncStatus(text, mode=""){
+  const el = $("cloudStatus");
+  if(!el) return;
+  el.textContent = text;
+  el.className = "sync-badge " + mode;
 }
 
 function applyLoginBackground(){
@@ -1125,49 +1128,55 @@ function applyLoginBackground(){
     : "1000472044.jpg";
   $("loginScreen").style.backgroundImage = `url('${safeUrl}'), linear-gradient(135deg,#2f3b18 0%,#4d5d2b 100%)`;
   document.body.style.backgroundImage = `url('${safeUrl}'), linear-gradient(135deg,#2f3b18 0%,#4d5d2b 100%)`;
-  if($("appShell")){
-    const mainEl = document.querySelector(".main-area");
-    if(mainEl){
-      mainEl.style.backgroundImage = `url('${safeUrl}'), linear-gradient(180deg,rgba(238,243,226,0.84) 0%,rgba(229,236,212,0.88) 100%)`;
-    }
+  const mainEl = document.querySelector(".main-area");
+  if(mainEl){
+    mainEl.style.backgroundImage = `url('${safeUrl}'), linear-gradient(180deg,rgba(238,243,226,0.84) 0%,rgba(229,236,212,0.88) 100%)`;
   }
 }
 
 async function initFirebase(){
   try{
-    const app = initializeApp({
-      apiKey: FIREBASE_CONFIG.apiKey,
-      authDomain: `${FIREBASE_CONFIG.projectId}.firebaseapp.com`,
-      projectId: FIREBASE_CONFIG.projectId,
-      appId: FIREBASE_CONFIG.appId
-    }, "school_bus_olive_app");
-    const auth = getAuth(app);
-    await signInAnonymously(auth);
+    const app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG);
     db = getFirestore(app);
-    cloudConnected = true;
+    try{
+      const auth = getAuth(app);
+      await signInAnonymously(auth);
+    }catch(authErr){
+      console.warn("Auth warning (check Anonymous / API key):", authErr.code || authErr.message);
+    }
+    cloudReady = true;
     await pullFromCloud();
   }catch(e){
-    cloudConnected = false;
+    cloudReady = false;
+    setSyncStatus("Local Mode", "err");
   }
 }
 
-async function pushToCloud(){
+function saveLocal(){
   localStorage.setItem("sb_v4_settings", JSON.stringify(settings));
   localStorage.setItem("sb_v4_buses", JSON.stringify(buses));
   localStorage.setItem("sb_v4_routes", JSON.stringify(routes));
   localStorage.setItem("sb_v4_students", JSON.stringify(students));
   localStorage.setItem("sb_v4_att", JSON.stringify(attendance));
   localStorage.setItem("sb_v4_od", JSON.stringify(ods));
-  if(!cloudConnected || !db) return;
+}
+
+async function pushToCloud(){
+  saveLocal();
+  if(!cloudReady || !db) return;
   try{
     await setDoc(doc(db, "school_bus_system", "main_state"), {
       settings, buses, routes, students, attendance, ods, updatedAt: Date.now()
     }, { merge: true });
-  }catch(e){}
+    setSyncStatus("Cloud Synced ✅", "ok");
+  }catch(e){
+    setSyncStatus("Sync Blocked (" + (e.code || "err") + ")", "err");
+    toast("Firebase Error: " + (e.code || e.message), "err");
+  }
 }
 
 async function pullFromCloud(){
-  if(!cloudConnected || !db) return;
+  if(!cloudReady || !db) return;
   try{
     const snap = await getDoc(doc(db, "school_bus_system", "main_state"));
     if(snap.exists()){
@@ -1178,16 +1187,14 @@ async function pullFromCloud(){
       if(d.students) students = d.students;
       if(d.attendance) attendance = d.attendance;
       if(d.ods) ods = d.ods;
-      localStorage.setItem("sb_v4_settings", JSON.stringify(settings));
-      localStorage.setItem("sb_v4_buses", JSON.stringify(buses));
-      localStorage.setItem("sb_v4_routes", JSON.stringify(routes));
-      localStorage.setItem("sb_v4_students", JSON.stringify(students));
-      localStorage.setItem("sb_v4_att", JSON.stringify(attendance));
-      localStorage.setItem("sb_v4_od", JSON.stringify(ods));
+      saveLocal();
       applyLoginBackground();
       renderAll();
     }
-  }catch(e){}
+    setSyncStatus("Cloud Synced ✅", "ok");
+  }catch(e){
+    setSyncStatus("Sync Blocked (" + (e.code || "err") + ")", "err");
+  }
 }
 
 /* Login */
@@ -1260,7 +1267,6 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
 
-/* Report Sub-tabs */
 document.querySelectorAll(".subtab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     activeSubTab = btn.dataset.subtab;
@@ -1296,7 +1302,6 @@ function applySessionUI(){
   switchTab(currentSession.role === "parent" ? "attendance" : "home");
 }
 
-/* Home School Address Save */
 $("btnSaveHomeSchool").addEventListener("click", async () => {
   settings.schoolName = $("homeSchoolName").value.trim() || "ST. MARY'S PUBLIC SCHOOL";
   settings.schoolAddress = $("homeSchoolAddress").value.trim();
@@ -1362,7 +1367,7 @@ $("studTableBody").addEventListener("click", async e => {
 
 /* Bulk Upload */
 $("btnDownloadSample").addEventListener("click", () => {
-  const csv = "AdNo,Name,Class,Division,Place,BusNo,ParentPhone\nADM-105,Anand K,5,A,Town Junction,Bus 1,9847111222\nADM-106,Meera S,6,B,Market Road,Bus 1,9847333444";
+  const csv = "AdNo,Name,Class,Division,Place,BusNo,ParentPhone\nADM-105,Anand K,5,A,Town Junction,Bus 1,9847111222";
   const blob = new Blob([csv], { type: "text/csv" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -1398,7 +1403,7 @@ $("btnProcessBulk").addEventListener("click", async () => {
   $("bulkPasteArea").value = "";
   await pushToCloud();
   renderAll();
-  toast(`${added} Students Uploaded Successfully`);
+  toast(`${added} Students Uploaded`);
 });
 
 /* Bus */
@@ -1515,7 +1520,7 @@ $("btnParentGoingWithMe").addEventListener("click", async () => {
   rec.note = $("parentAttNote").value.trim();
   await pushToCloud();
   renderAll();
-  toast("Marked: Parent Taking Student (Driver Notified)");
+  toast("Marked: Parent Taking Student");
 });
 
 $("btnParentUsingBus").addEventListener("click", async () => {
@@ -1545,7 +1550,7 @@ $("attTableBody").addEventListener("click", async e => {
   toast("Attendance Updated");
 });
 
-/* OD Allowance (Both OD Tab & Report OD Sub-tab) */
+/* OD Allowance */
 async function addOdEntry(role, name, place, fare, date, note){
   if(!name || !place || fare <= 0){ toast("Enter Name, Place, and Fare", "err"); return false; }
   ods.unshift({ id: uid("od"), role, name, place, fare, date: date || today(), note });
@@ -1595,7 +1600,6 @@ async function handleOdDelete(e){
 $("odTableBody").addEventListener("click", handleOdDelete);
 $("repOdTableBody").addEventListener("click", handleOdDelete);
 
-/* Report Bus Filter */
 $("repBusSelect").addEventListener("change", renderAll);
 
 /* Settings */
@@ -1636,7 +1640,6 @@ $("btnResetBg").addEventListener("click", async () => {
   toast("Reset to 1000472044.jpg");
 });
 
-/* Render */
 function renderAll(){
   const sName = settings.schoolName || "ST. MARY'S PUBLIC SCHOOL";
   const sAddr = settings.schoolAddress || "Address not set";
@@ -1841,3 +1844,4 @@ renderAll();
 </script>
 </body>
 </html>
+ 
