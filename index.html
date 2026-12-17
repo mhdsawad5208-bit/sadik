@@ -28,7 +28,7 @@ body{
   color:var(--text);
 }
 
-/* Glass / Water Color Login Screen */
+/* Clear Background + Glass Login Box */
 .login-wrap{
   position:relative;
   min-height:100vh;
@@ -37,14 +37,10 @@ body{
   align-items:center;
   justify-content:center;
   padding:18px;
-  background:
-    radial-gradient(circle at 18% 22%, rgba(164, 219, 232, 0.45), transparent 42%),
-    radial-gradient(circle at 82% 28%, rgba(196, 224, 169, 0.45), transparent 45%),
-    radial-gradient(circle at 50% 85%, rgba(145, 198, 214, 0.42), transparent 50%),
-    url('1000472044.jpg'),
-    linear-gradient(135deg,#38471e 0%,#566832 100%);
+  background-image:url('1000472044.jpg'), linear-gradient(135deg,#38471e 0%,#566832 100%);
   background-size:cover;
   background-position:center;
+  background-repeat:no-repeat;
   overflow:hidden;
 }
 .login-card{
@@ -52,10 +48,10 @@ body{
   z-index:2;
   width:380px;
   max-width:100%;
-  background:linear-gradient(155deg, rgba(255,255,255,0.34) 0%, rgba(212,235,242,0.22) 55%, rgba(226,238,206,0.28) 100%);
-  backdrop-filter:blur(14px) saturate(135%);
-  -webkit-backdrop-filter:blur(14px) saturate(135%);
-  border:1.5px solid rgba(255,255,255,0.65);
+  background:linear-gradient(155deg, rgba(255,255,255,0.28) 0%, rgba(212,235,242,0.18) 55%, rgba(226,238,206,0.22) 100%);
+  backdrop-filter:blur(12px) saturate(130%);
+  -webkit-backdrop-filter:blur(12px) saturate(130%);
+  border:1.5px solid rgba(255,255,255,0.68);
   border-radius:22px;
   padding:22px 18px;
   color:#ffffff;
@@ -63,27 +59,26 @@ body{
 }
 .login-card h2,.login-card label,.login-card div{
   color:#ffffff;
-  text-shadow:0 1px 4px rgba(20,28,10,0.65);
+  text-shadow:0 1px 4px rgba(20,28,10,0.75);
 }
 .login-card input,.login-card select{
-  background:rgba(255,255,255,0.72);
-  backdrop-filter:blur(6px);
+  background:rgba(255,255,255,0.76);
   color:#1a240e;
-  border:1.5px solid rgba(255,255,255,0.85);
+  border:1.5px solid rgba(255,255,255,0.88);
   text-shadow:none;
 }
 .role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
 .role-btn{
   padding:10px 6px;
-  border:1.5px solid rgba(255,255,255,0.6);
+  border:1.5px solid rgba(255,255,255,0.62);
   border-radius:11px;
-  background:rgba(255,255,255,0.18);
+  background:rgba(255,255,255,0.16);
   font-weight:800;font-size:13px;color:#ffffff;
   cursor:pointer;transition:.15s;
 }
 .role-btn.active{
   border-color:#ffffff;
-  background:rgba(77,93,43,0.72);
+  background:rgba(77,93,43,0.75);
   color:#ffffff;
 }
 
@@ -195,9 +190,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--olive)}
 }
 
 /* Saved OD Voucher File Buttons & Open Sheet */
-.voucher-file-bar{
-  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;
-}
+.voucher-file-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .voucher-file-btn{
   display:inline-flex;align-items:center;gap:8px;
   padding:9px 14px;border-radius:10px;
@@ -251,7 +244,7 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
 #toast.err{background:#b91c1c}
 .hide{display:none!important}
 
-/* PRINT FIX — ONLY ACTIVE REPORT OR OPEN VOUCHER PRINTS CLEANLY */
+/* PRINT FIX */
 @media print{
   @page{size:A4 portrait;margin:8mm}
   html,body{
@@ -300,7 +293,7 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
 </head>
 <body>
 
-<!-- GLASS / WATER COLOR LOGIN -->
+<!-- CLEAR BACKGROUND + GLASS LOGIN -->
 <div id="loginScreen" class="login-wrap">
   <div class="login-card">
     <div style="text-align:center">
@@ -1254,7 +1247,6 @@ function renderAll(){
     return `<tr><td><span class="badge bus">${b?esc(b.busNo):"-"}</span></td><td><strong>${esc(r.name)}</strong></td><td>${esc(r.stops||"-")}</td><td>${esc(r.time||"-")}</td><td><button class="btn sm edit" data-edit-rt="${esc(r.id)}">Edit</button> <button class="btn sm del" data-del-rt="${esc(r.id)}">Del</button></td></tr>`;
   }).join("") || '<tr><td colspan="5">No routes</td></tr>';
 
-  /* Students */
   const q = $("studSearch").value.trim().toLowerCase();
   const fStuds = students.filter(s => !q || s.name.toLowerCase().includes(q) || s.adm.toLowerCase().includes(q) || s.place.toLowerCase().includes(q));
   $("studTotalCount").textContent = fStuds.length;
@@ -1263,7 +1255,6 @@ function renderAll(){
     return `<tr><td><strong>${esc(s.adm)}</strong></td><td>${esc(s.name)}</td><td>${esc(s.cls)}-${esc(s.div)}</td><td>${esc(s.place)}</td><td><span class="badge bus">${b?esc(b.busNo):"-"}</span></td><td>${esc(s.trip||"1st Trip")}</td><td>${esc(s.phone)}</td><td><button class="btn sm edit" data-edit-st="${esc(s.id)}">Edit</button> <button class="btn sm del" data-del-st="${esc(s.id)}">Del</button></td></tr>`;
   }).join("") || '<tr><td colspan="8">No students</td></tr>';
 
-  /* Attendance */
   const curAttBus = currentSession?.role === "driver" ? currentSession.busId : $("attBusFilter").value;
   $("attBusFilter").innerHTML = (currentSession?.role === "driver" ? "" : '<option value="">All Buses</option>') + busOpts;
   if(curAttBus) $("attBusFilter").value = curAttBus;
@@ -1283,7 +1274,6 @@ function renderAll(){
     }).join("") || '<tr><td colspan="6">No students</td></tr>';
   }
 
-  /* OD Vouchers in SL No Order */
   $("odNextVoucherPreview").value = "Voucher #" + getNextVoucherNo();
   $("odSumText").textContent = totalOd.toFixed(2);
 
@@ -1326,7 +1316,6 @@ function renderAll(){
     $("odActiveVoucherView").innerHTML = "";
   }
 
-  /* Bus Student Report Only */
   const curRepBus = currentSession?.role === "driver" ? currentSession.busId : $("repBusSelect").value;
   $("repBusSelect").innerHTML = (currentSession?.role === "driver" ? "" : '<option value="">All Buses</option>') + busOpts;
   if(curRepBus) $("repBusSelect").value = curRepBus;
