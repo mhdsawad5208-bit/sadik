@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -28,7 +28,7 @@ body{
   color:var(--text);
 }
 
-/* Clear Background + Glass Login Box */
+/* Clear Background + Transparent Login Box (NO BLUR) */
 .login-wrap{
   position:relative;
   min-height:100vh;
@@ -42,43 +42,44 @@ body{
   background-position:center;
   background-repeat:no-repeat;
   overflow:hidden;
+  filter:none !important;
 }
 .login-card{
   position:relative;
   z-index:2;
   width:380px;
   max-width:100%;
-  background:linear-gradient(155deg, rgba(255,255,255,0.28) 0%, rgba(212,235,242,0.18) 55%, rgba(226,238,206,0.22) 100%);
-  backdrop-filter:blur(12px) saturate(130%);
-  -webkit-backdrop-filter:blur(12px) saturate(130%);
-  border:1.5px solid rgba(255,255,255,0.68);
+  background:rgba(40,51,19,0.52);
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  border:1.5px solid rgba(255,255,255,0.75);
   border-radius:22px;
   padding:22px 18px;
   color:#ffffff;
-  box-shadow:0 20px 45px rgba(18,26,9,0.28), inset 0 1px 1px rgba(255,255,255,0.6);
+  box-shadow:0 20px 45px rgba(18,26,9,0.32);
 }
 .login-card h2,.login-card label,.login-card div{
   color:#ffffff;
-  text-shadow:0 1px 4px rgba(20,28,10,0.75);
+  text-shadow:0 1px 4px rgba(20,28,10,0.85);
 }
 .login-card input,.login-card select{
-  background:rgba(255,255,255,0.76);
+  background:rgba(255,255,255,0.88);
   color:#1a240e;
-  border:1.5px solid rgba(255,255,255,0.88);
+  border:1.5px solid rgba(255,255,255,0.95);
   text-shadow:none;
 }
 .role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
 .role-btn{
   padding:10px 6px;
-  border:1.5px solid rgba(255,255,255,0.62);
+  border:1.5px solid rgba(255,255,255,0.68);
   border-radius:11px;
-  background:rgba(255,255,255,0.16);
+  background:rgba(255,255,255,0.18);
   font-weight:800;font-size:13px;color:#ffffff;
   cursor:pointer;transition:.15s;
 }
 .role-btn.active{
   border-color:#ffffff;
-  background:rgba(77,93,43,0.75);
+  background:rgba(77,93,43,0.9);
   color:#ffffff;
 }
 
@@ -170,6 +171,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--olive)}
 .btn.del{background:#f7d4ce;color:#a91d1d}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
+/* Stage Pills inside Route Tab */
+.stage-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stage-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:999px;
+  border:1.5px solid #556b2f;background:#fff;color:#2f3b18;
+  font-size:13px;font-weight:800;cursor:pointer;transition:.15s;
+}
+.stage-pill:hover{background:#e7f0d2}
+.stage-pill.active{background:#4d5d2b;color:#fff;border-color:#2f3b18}
+.stage-detail-box{
+  background:rgba(255,255,255,0.82);border:1.5px solid #8fa35e;
+  border-radius:10px;padding:12px;margin-top:8px;
+}
+
 /* Place Checklist ABC Order */
 .place-check-grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:6px;
@@ -189,20 +205,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--olive)}
   border-radius:9px;border:1px solid #b5c48e;margin-bottom:8px;
 }
 
-/* Saved OD Voucher File Buttons & Open Sheet */
-.voucher-file-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.voucher-file-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:9px 14px;border-radius:10px;
-  border:1.5px solid #7d9152;background:#f7faef;color:#1e2611;
-  font-size:12.5px;font-weight:800;cursor:pointer;transition:.15s;
-}
-.voucher-file-btn:hover{background:#e7f0d2}
-.voucher-file-btn.active{background:#4d5d2b;color:#ffffff;border-color:#2f3b18}
+/* Clickable OD Sheet Rows */
+.od-sheet-row{cursor:pointer;transition:.15s}
+.od-sheet-row:hover td{background:#e7f0d2 !important}
+.od-sheet-row.active td{background:#d4e3b0 !important;font-weight:800}
 
 .voucher-sheet-box{
   background:#ffffff;border:1.5px solid #6e8048;border-radius:10px;
-  padding:12px;margin-top:8px;
+  padding:12px;margin-top:12px;
 }
 .voucher-sheet-top{
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
@@ -293,7 +303,7 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
 </head>
 <body>
 
-<!-- CLEAR BACKGROUND + GLASS LOGIN -->
+<!-- CLEAR BACKGROUND + GLASS LOGIN (NO BLUR) -->
 <div id="loginScreen" class="login-wrap">
   <div class="login-card">
     <div style="text-align:center">
@@ -344,9 +354,8 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
       <nav class="nav-list" id="mainNavBar">
         <button type="button" class="nav-btn active" data-tab="home">🏠 Home</button>
         <button type="button" class="nav-btn" data-tab="staff">👷 Drivers / Staff</button>
-        <button type="button" class="nav-btn" data-tab="stages">📍 Bus Stage &amp; Places</button>
         <button type="button" class="nav-btn" data-tab="bus">🚌 Bus</button>
-        <button type="button" class="nav-btn" data-tab="route">🗺️ Bus Route</button>
+        <button type="button" class="nav-btn" data-tab="route">🗺️ Route</button>
         <button type="button" class="nav-btn" data-tab="students">🎓 Students</button>
         <button type="button" class="nav-btn" data-tab="attendance">📋 Attendance</button>
         <button type="button" class="nav-btn" data-tab="od">💰 OD Allowance</button>
@@ -451,37 +460,7 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
         </div>
       </section>
 
-      <!-- 3. BUS STAGE & PLACES -->
-      <section id="tab-stages" class="hide">
-        <div class="grid-2">
-          <div class="card warm">
-            <div class="card-head"><h3>Create Bus Stage</h3></div>
-            <div class="field"><label>Bus Stage Name</label><input id="stageNameInput" placeholder="e.g. Stage 1 - Town"></div>
-            <button type="button" class="btn green" id="btnSaveStage">Create Bus Stage</button>
-            <div class="tablewrap" style="margin-top:10px">
-              <table style="min-width:0">
-                <thead><tr><th>Bus Stage</th><th>Action</th></tr></thead>
-                <tbody id="stageTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card mint">
-            <div class="card-head"><h3>Create Place / Stop (Auto ABC Order)</h3></div>
-            <div class="field"><label>Select Bus Stage</label><select id="placeStageSelect"></select></div>
-            <div class="field"><label>Place / Stop Name</label><input id="placeNameInput" placeholder="e.g. Market Junction"></div>
-            <button type="button" class="btn green" id="btnSavePlace">Create Place</button>
-            <div class="tablewrap" style="margin-top:10px">
-              <table style="min-width:0">
-                <thead><tr><th>Place (A–Z)</th><th>Bus Stage</th><th>Action</th></tr></thead>
-                <tbody id="placeTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. BUS -->
+      <!-- 3. BUS -->
       <section id="tab-bus" class="hide">
         <div class="card sand">
           <div class="card-head"><h3 id="busFormTitle">Add Bus &amp; Select Driver</h3></div>
@@ -511,10 +490,47 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
         </div>
       </section>
 
-      <!-- 5. BUS ROUTE (ABC ORDER PLACES) -->
+      <!-- 4. ROUTE (MERGED STAGES + PLACES + FARE) -->
       <section id="tab-route" class="hide">
+        <!-- STAGES & PLACES PANEL -->
+        <div class="card mint">
+          <div class="card-head">
+            <h3>Stages — Click a Stage to View / Add Places &amp; Fare Charge</h3>
+            <button type="button" class="btn sm green" id="btnAddStage">+ Add Stage</button>
+          </div>
+          <div id="routeStageBar" class="stage-bar"></div>
+
+          <div id="routeStageDetailBox" class="stage-detail-box hide">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+              <strong id="selectedStageHeading" style="font-size:14.5px;color:#2f3b18">Stage 1</strong>
+              <div style="display:flex;gap:8px">
+                <button type="button" class="btn sm amber" id="btnToggleAddPlace">+ Add Place</button>
+                <button type="button" class="btn sm del" id="btnDeleteActiveStage">Delete Stage</button>
+              </div>
+            </div>
+
+            <!-- Add Place & Fare Form (toggled by + Add Place) -->
+            <div id="stagePlaceForm" class="grid-3 hide" style="background:#eef3e2;padding:10px;border-radius:8px;margin-bottom:10px;align-items:end">
+              <div class="field" style="margin-bottom:0"><label>Place / Stop Name</label><input id="placeNameInput" placeholder="e.g. Market Junction"></div>
+              <div class="field" style="margin-bottom:0"><label>Fare Charge (₹)</label><input id="placeFareInput" type="number" min="0" step="1" placeholder="e.g. 20"></div>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn sm green" id="btnSavePlaceToStage">Save Place</button>
+                <button type="button" class="btn sm gray" id="btnCancelAddPlace">Cancel</button>
+              </div>
+            </div>
+
+            <div class="tablewrap">
+              <table style="min-width:0">
+                <thead><tr><th>SL</th><th>Place / Stop (A–Z)</th><th>Fare Charge (₹)</th><th>Action</th></tr></thead>
+                <tbody id="stagePlacesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ASSIGN ROUTE TO BUS -->
         <div class="card warm">
-          <div class="card-head"><h3 id="routeFormTitle">Set Bus Route (ABC Order Places)</h3></div>
+          <div class="card-head"><h3 id="routeFormTitle">Assign Bus Route (Select Places in ABC Order)</h3></div>
           <div class="grid-3">
             <div class="field"><label>Select Bus</label><select id="rtBusSelect"></select></div>
             <div class="field"><label>Route Name / Stage</label><input id="rtName" placeholder="e.g. Route 1 - Town Stage"></div>
@@ -529,6 +545,7 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
             <button type="button" class="btn gray hide" id="btnCancelRouteEdit">Cancel</button>
           </div>
         </div>
+
         <div class="card">
           <div class="card-head"><h3>Bus Routes</h3></div>
           <div class="tablewrap">
@@ -540,7 +557,7 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
         </div>
       </section>
 
-      <!-- 6. STUDENTS + BULK UPLOAD -->
+      <!-- 5. STUDENTS + BULK UPLOAD + CLASS/DIVISION FILTER -->
       <section id="tab-students" class="hide">
         <div class="card mint">
           <div class="card-head"><h3 id="studFormTitle">Student Registration</h3></div>
@@ -580,9 +597,13 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
         <div class="card">
           <div class="card-head">
             <h3>Registered Students (<span id="studTotalCount">0</span>)</h3>
-            <input id="studSearch" placeholder="Search name / Ad No / place..." style="max-width:240px">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <select id="studClassFilter" style="width:auto;min-width:130px"><option value="">-- Select Class --</option></select>
+              <select id="studDivFilter" style="width:auto;min-width:120px"><option value="">All Divisions</option></select>
+              <input id="studSearch" placeholder="Search name / Ad No..." style="max-width:200px">
+            </div>
           </div>
-          <div class="tablewrap">
+          <div id="studTableWrap" class="tablewrap">
             <table>
               <thead><tr><th>Ad No</th><th>Name</th><th>Class &amp; Div</th><th>Place</th><th>Bus</th><th>Trip</th><th>Parent Phone</th><th>Actions</th></tr></thead>
               <tbody id="studTableBody"></tbody>
@@ -591,7 +612,7 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
         </div>
       </section>
 
-      <!-- 7. ATTENDANCE -->
+      <!-- 6. ATTENDANCE -->
       <section id="tab-attendance" class="hide">
         <div id="parentMarkCard" class="card sand hide">
           <div class="card-head"><h3>Parent Pick-Up Notification (Notify Driver)</h3></div>
@@ -622,7 +643,7 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
         </div>
       </section>
 
-      <!-- 8. OD ALLOWANCE — VOUCHER FILES IN SL NO ORDER -->
+      <!-- 7. OD ALLOWANCE — ONE SHEET LIST (CLICK ROW -> STAFF DETAILS) -->
       <section id="tab-od" class="hide">
         <div class="card sand">
           <div class="card-head">
@@ -639,19 +660,25 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
 
         <div class="card mint print-voucher-card">
           <div class="card-head">
-            <h3>Saved OD Vouchers (Click a Voucher to View All Staff)</h3>
+            <h3>OD Voucher Sheet (Click a Voucher Row to View Driver &amp; Cleaner Details)</h3>
             <div style="display:flex;gap:8px;align-items:center" class="no-print">
               <strong style="color:#1f6629">Total: ₹<span id="odSumText">0.00</span></strong>
               <button type="button" class="btn sm green" id="btnPrintOpenVoucher">Print Voucher</button>
             </div>
           </div>
 
-          <div id="odVoucherFileButtons" class="voucher-file-bar no-print"></div>
+          <div class="tablewrap no-print">
+            <table>
+              <thead><tr><th>Voucher No</th><th>Date</th><th>Staff Count</th><th>Total Amount (₹)</th></tr></thead>
+              <tbody id="odSheetListBody"></tbody>
+            </table>
+          </div>
+
           <div id="odActiveVoucherView"></div>
         </div>
       </section>
 
-      <!-- 9. REPORT — BUS STUDENT REPORT ONLY -->
+      <!-- 8. REPORT — BUS STUDENT REPORT ONLY -->
       <section id="tab-report" class="hide">
         <div class="card mint">
           <div class="card-head">
@@ -676,7 +703,7 @@ td{padding:6px 6px;border:1px solid #b6c496;font-size:12.5px;text-align:center;b
         </div>
       </section>
 
-      <!-- 10. SETTINGS -->
+      <!-- 9. SETTINGS -->
       <section id="tab-settings" class="hide">
         <div class="card sand">
           <div class="card-head"><h3>School &amp; Role Passwords Settings</h3></div>
@@ -714,12 +741,11 @@ const FIREBASE_CONFIG = {
 const TAB_TITLES = {
   home: ["Home Dashboard", "Live Bus Status, Fleet & Parent Pick-Up Alerts"],
   staff: ["Drivers / Staff", "Create and Manage Drivers & Cleaners"],
-  stages: ["Bus Stage & Places", "Create Bus Stages and Stops (Auto ABC Order)"],
   bus: ["Bus", "Add Buses & Select Drivers"],
-  route: ["Bus Route", "Select Places in ABC Order for Each Bus Route"],
-  students: ["Students", "Student Registration & Bulk Upload"],
+  route: ["Route", "Manage Stages, Places, Fare Charges & Bus Routes"],
+  students: ["Students", "Class & Division Filtered Student List & Bulk Upload"],
   attendance: ["Attendance", "Parent Pick-Up Notifications & Driver Attendance"],
-  od: ["OD Allowance", "Save Vouchers in SL No Order & View Staff"],
+  od: ["OD Allowance", "Voucher Sheet (SL Order) — Click Row to View Staff Details"],
   report: ["Report", "Bus-wise Student Report & Print"],
   settings: ["Settings", "School Address & Role Passwords"]
 };
@@ -730,10 +756,10 @@ const uid = p => p + "_" + Date.now() + "_" + Math.random().toString(36).slice(2
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 let settings = JSON.parse(localStorage.getItem("sb_v9_settings") || '{"schoolName":"KYHSS SCHOOL","schoolAddress":"Main Road, Kurumbathur, Malappuram, Kerala","adminPass":"1234","driverPin":"1234","parentPass":"1234"}');
-let stages = JSON.parse(localStorage.getItem("sb_v9_stages") || '[{"id":"stg1","name":"Stage 1 - Town"}]');
-let places = JSON.parse(localStorage.getItem("sb_v9_places") || '[{"id":"pl1","stageId":"stg1","name":"Hospital Junction"},{"id":"pl2","stageId":"stg1","name":"Market"},{"id":"pl3","stageId":"stg1","name":"Town Junction"}]');
+let stages = JSON.parse(localStorage.getItem("sb_v9_stages") || '[{"id":"stg1","name":"Stage 1"}]');
+let places = JSON.parse(localStorage.getItem("sb_v9_places") || '[{"id":"pl1","stageId":"stg1","name":"Hospital Junction","fare":15},{"id":"pl2","stageId":"stg1","name":"Market","fare":20},{"id":"pl3","stageId":"stg1","name":"Town Junction","fare":25}]');
 let staffList = JSON.parse(localStorage.getItem("sb_v9_staff") || '[{"id":"stf1","role":"Driver","name":"Rajan","phone":"9847011223"},{"id":"stf2","role":"Cleaner","name":"Mani","phone":"9847099887"}]');
-let buses = JSON.parse(localStorage.getItem("sb_v9_buses") || '[{"id":"b1","busNo":"Bus 1","reg":"KL-10-AB-1234","cap":45,"driver":"Rajan - 9847011223","cleaner":"Mani - 9847099887","places":"Stage 1 - Town"}]');
+let buses = JSON.parse(localStorage.getItem("sb_v9_buses") || '[{"id":"b1","busNo":"Bus 1","reg":"KL-10-AB-1234","cap":45,"driver":"Rajan - 9847011223","cleaner":"Mani - 9847099887","places":"Stage 1"}]');
 let routes = JSON.parse(localStorage.getItem("sb_v9_routes") || '[{"id":"r1","busId":"b1","name":"Route 1 - Town Stage","stops":"Hospital Junction, Market, Town Junction","time":"8:00 AM - 4:30 PM"}]');
 let students = JSON.parse(localStorage.getItem("sb_v9_students") || '[{"id":"s1","adm":"ADM-101","name":"Aryan Menon","cls":"5","div":"A","place":"Town Junction","busId":"b1","trip":"1st Trip","phone":"9447123456"}]');
 let attendance = JSON.parse(localStorage.getItem("sb_v9_att") || '{}');
@@ -742,6 +768,7 @@ let busLocations = JSON.parse(localStorage.getItem("sb_v9_locs") || '{}');
 
 let currentSession = JSON.parse(sessionStorage.getItem("sb_v9_session") || "null");
 let selectedLoginRole = "admin";
+let selectedStageId = stages.length ? stages[0].id : "";
 let selectedVoucherId = odVouchers.length ? odVouchers[odVouchers.length - 1].id : "";
 let editStudId = "", editBusId = "", editRouteId = "";
 let db = null, cloudReady = false;
@@ -810,6 +837,7 @@ async function pullFromCloud(){
       if(d.attendance) attendance = d.attendance;
       if(d.odVouchers) odVouchers = d.odVouchers;
       if(d.busLocations) busLocations = d.busLocations;
+      if(stages.length && !selectedStageId) selectedStageId = stages[0].id;
       if(odVouchers.length && !selectedVoucherId) selectedVoucherId = odVouchers[odVouchers.length - 1].id;
       saveLocal(); renderAll();
     }
@@ -860,7 +888,7 @@ $("btnLogout").addEventListener("click", () => {
 
 function switchTab(tab){
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  ["home","staff","stages","bus","route","students","attendance","od","report","settings"].forEach(t => $("tab-" + t).classList.toggle("hide", t !== tab));
+  ["home","staff","bus","route","students","attendance","od","report","settings"].forEach(t => $("tab-" + t).classList.toggle("hide", t !== tab));
   const [hTitle, hSub] = TAB_TITLES[tab] || ["School Bus", ""];
   $("pageHeading").textContent = hTitle; $("pageSubHeading").textContent = hSub;
   renderAll();
@@ -872,7 +900,7 @@ function applySessionUI(){
   $("loginScreen").classList.add("hide"); $("appShell").classList.remove("hide");
   $("hdrRoleBadge").textContent = currentSession.label;
   const allowed = {
-    admin: ["home","staff","stages","bus","route","students","attendance","od","report","settings"],
+    admin: ["home","staff","bus","route","students","attendance","od","report","settings"],
     driver: ["home","attendance","od","report"],
     parent: ["home","attendance"]
   }[currentSession.role] || ["home"];
@@ -881,27 +909,54 @@ function applySessionUI(){
   switchTab("home");
 }
 
-/* Stages & Places */
-$("btnSaveStage").addEventListener("click", async () => {
-  const name = $("stageNameInput").value.trim();
-  if(!name){ toast("Enter Bus Stage Name", "err"); return; }
-  stages.push({ id: uid("stg"), name }); $("stageNameInput").value = "";
-  await pushToCloud(); renderAll(); toast("Bus Stage Created");
+/* Route -> Stages & Places + Fare Charge */
+$("btnAddStage").addEventListener("click", async () => {
+  const nextNum = stages.length + 1;
+  const newStage = { id: uid("stg"), name: `Stage ${nextNum}` };
+  stages.push(newStage);
+  selectedStageId = newStage.id;
+  await pushToCloud();
+  renderAll();
+  toast(`${newStage.name} Created`);
 });
-$("stageTableBody").addEventListener("click", async e => {
-  const dl = e.target.closest("[data-del-stg]");
-  if(dl && confirm("Delete stage?")){ stages = stages.filter(x => x.id !== dl.dataset.delStg); await pushToCloud(); renderAll(); }
+$("routeStageBar").addEventListener("click", e => {
+  const btn = e.target.closest("[data-stage-id]");
+  if(!btn) return;
+  selectedStageId = btn.dataset.stageId;
+  $("stagePlaceForm").classList.add("hide");
+  renderAll();
 });
-$("btnSavePlace").addEventListener("click", async () => {
-  const stageId = $("placeStageSelect").value;
+$("btnToggleAddPlace").addEventListener("click", () => {
+  $("stagePlaceForm").classList.toggle("hide");
+  $("placeNameInput").focus();
+});
+$("btnCancelAddPlace").addEventListener("click", () => {
+  $("stagePlaceForm").classList.add("hide");
+});
+$("btnDeleteActiveStage").addEventListener("click", async () => {
+  if(!selectedStageId || !confirm("Delete this stage and its places?")) return;
+  stages = stages.filter(s => s.id !== selectedStageId);
+  places = places.filter(p => p.stageId !== selectedStageId);
+  selectedStageId = stages.length ? stages[0].id : "";
+  await pushToCloud(); renderAll(); toast("Stage Deleted");
+});
+$("btnSavePlaceToStage").addEventListener("click", async () => {
+  if(!selectedStageId){ toast("Select or add a stage first", "err"); return; }
   const name = $("placeNameInput").value.trim();
-  if(!name){ toast("Enter Place Name", "err"); return; }
-  places.push({ id: uid("pl"), stageId, name }); $("placeNameInput").value = "";
-  await pushToCloud(); renderAll(); toast("Place Created");
+  const fare = Number($("placeFareInput").value) || 0;
+  if(!name){ toast("Enter Place / Stop Name", "err"); return; }
+  places.push({ id: uid("pl"), stageId: selectedStageId, name, fare });
+  $("placeNameInput").value = "";
+  $("placeFareInput").value = "";
+  $("stagePlaceForm").classList.add("hide");
+  await pushToCloud(); renderAll(); toast("Place & Fare Added");
 });
-$("placeTableBody").addEventListener("click", async e => {
+$("stagePlacesTableBody").addEventListener("click", async e => {
   const dl = e.target.closest("[data-del-pl]");
-  if(dl && confirm("Delete place?")){ places = places.filter(x => x.id !== dl.dataset.delPl); await pushToCloud(); renderAll(); }
+  if(dl && confirm("Delete place?")){
+    places = places.filter(x => x.id !== dl.dataset.delPl);
+    await pushToCloud(); renderAll();
+  }
 });
 
 /* Staff */
@@ -953,7 +1008,7 @@ $("busTableBody").addEventListener("click", async e => {
 
 /* Bus Route (ABC Order) */
 function resetRouteForm(){
-  editRouteId = ""; $("routeFormTitle").textContent = "Set Bus Route (ABC Order Places)";
+  editRouteId = ""; $("routeFormTitle").textContent = "Assign Bus Route (Select Places in ABC Order)";
   $("rtName").value = ""; $("rtTime").value = "";
   $("routePlaceChecklist").querySelectorAll("input[type=checkbox]").forEach(cb => cb.checked = false);
   $("btnSaveRoute").textContent = "Save Bus Route"; $("btnCancelRouteEdit").classList.add("hide");
@@ -1006,7 +1061,7 @@ $("btnSaveHomeSchool").addEventListener("click", async () => {
   await pushToCloud(); renderAll(); toast("School Address Saved");
 });
 
-/* Students + Bulk Upload */
+/* Students + Bulk Upload + Class/Div Filter */
 function resetStudForm(){
   editStudId = ""; $("studFormTitle").textContent = "Student Registration";
   $("stAdm").value = ""; $("stName").value = ""; $("stClass").value = ""; $("stDiv").value = ""; $("stPlace").value = ""; $("stPhone").value = "";
@@ -1054,6 +1109,8 @@ $("btnProcessBulk").addEventListener("click", async () => {
   await pushToCloud(); renderAll(); toast(`${added} Students Uploaded`);
 });
 
+$("studClassFilter").addEventListener("change", renderAll);
+$("studDivFilter").addEventListener("change", renderAll);
 $("studSearch").addEventListener("input", renderAll);
 $("studTableBody").addEventListener("click", async e => {
   const ed = e.target.closest("[data-edit-st]");
@@ -1096,7 +1153,7 @@ $("attTableBody").addEventListener("click", async e => {
   await pushToCloud(); renderAll();
 });
 
-/* OD ALLOWANCE VOUCHERS (SL NO ORDER, SEPARATE FILE BUTTONS) */
+/* OD ALLOWANCE VOUCHERS (ONE SHEET LIST, CLICK ROW -> DETAILS) */
 function createOdRowHtml(){
   return `<div class="od-batch-row">
     <select class="od-r-role"><option value="Driver">Driver</option><option value="Cleaner">Cleaner</option></select>
@@ -1142,10 +1199,10 @@ $("btnSaveOdBatch").addEventListener("click", async () => {
   toast(`Voucher #${vNo} Saved!`);
 });
 
-$("odVoucherFileButtons").addEventListener("click", e => {
-  const btn = e.target.closest("[data-vch-id]");
-  if(!btn) return;
-  selectedVoucherId = btn.dataset.vchId;
+$("odSheetListBody").addEventListener("click", e => {
+  const tr = e.target.closest("[data-vch-id]");
+  if(!tr) return;
+  selectedVoucherId = tr.dataset.vchId;
   renderAll();
 });
 
@@ -1199,12 +1256,23 @@ function renderAll(){
     alertBanner.innerHTML = `⚠️ Parent Pick-Up Alert (${dToday}): ` + pickedStudents.map(s => `<strong>${esc(s.name)}</strong> (${esc(s.adm)})`).join(", ") + " — Going with Parent!";
   }else alertBanner.classList.add("hide");
 
-  $("placeStageSelect").innerHTML = stages.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("") || '<option value="">-- Create Bus Stage --</option>';
-  $("stageTableBody").innerHTML = stages.map(s => `<tr><td><strong>${esc(s.name)}</strong></td><td><button class="btn sm del" data-del-stg="${esc(s.id)}">Del</button></td></tr>`).join("") || '<tr><td colspan="2">No bus stages</td></tr>';
-  $("placeTableBody").innerHTML = sortedPlaces.map(p => {
-    const stg = stages.find(x => x.id === p.stageId);
-    return `<tr><td><strong>${esc(p.name)}</strong></td><td>${stg ? esc(stg.name) : "-"}</td><td><button class="btn sm del" data-del-pl="${esc(p.id)}">Del</button></td></tr>`;
-  }).join("") || '<tr><td colspan="3">No places</td></tr>';
+  /* Render Stages & Places inside Route Tab */
+  if(stages.length && !stages.some(s => s.id === selectedStageId)) selectedStageId = stages[0].id;
+  $("routeStageBar").innerHTML = stages.length
+    ? stages.map(s => `<button type="button" class="stage-pill ${s.id === selectedStageId ? "active" : ""}" data-stage-id="${esc(s.id)}">📍 ${esc(s.name)}</button>`).join("")
+    : '<span style="font-size:13px;color:#525e3c">No stages yet. Click "+ Add Stage" to start.</span>';
+
+  const activeStage = stages.find(s => s.id === selectedStageId);
+  if(activeStage){
+    $("routeStageDetailBox").classList.remove("hide");
+    $("selectedStageHeading").textContent = `${activeStage.name} — Places & Fare Charge`;
+    const stPlaces = places.filter(p => p.stageId === activeStage.id).sort((a,b) => a.name.localeCompare(b.name));
+    $("stagePlacesTableBody").innerHTML = stPlaces.length
+      ? stPlaces.map((p, i) => `<tr><td>${i+1}</td><td><strong>${esc(p.name)}</strong></td><td>₹${Number(p.fare || 0).toFixed(2)}</td><td><button class="btn sm del" data-del-pl="${esc(p.id)}">Del</button></td></tr>`).join("")
+      : '<tr><td colspan="4" style="color:#525e3c">No places in this stage yet. Click "+ Add Place" to add place & fare.</td></tr>';
+  }else{
+    $("routeStageDetailBox").classList.add("hide");
+  }
 
   $("staffTableBody").innerHTML = staffList.map(s => `<tr><td><span class="badge bus">${esc(s.role)}</span></td><td><strong>${esc(s.name)}</strong></td><td>${esc(s.phone || "-")}</td><td><button class="btn sm del" data-del-stf="${esc(s.id)}">Del</button></td></tr>`).join("") || '<tr><td colspan="4">No staff</td></tr>';
   const drvOpts = staffList.filter(s => s.role === "Driver").map(s => `<option value="${esc(s.name + (s.phone ? " - "+s.phone : ""))}">${esc(s.name)} (${esc(s.phone || "-")})</option>`).join("");
@@ -1214,8 +1282,8 @@ function renderAll(){
 
   const curChecked = new Set([...$("routePlaceChecklist").querySelectorAll("input:checked")].map(c => c.value));
   $("routePlaceChecklist").innerHTML = sortedPlaces.length
-    ? sortedPlaces.map(p => `<label class="place-check-item"><input type="checkbox" value="${esc(p.name)}" ${curChecked.has(p.name) ? "checked" : ""}> ${esc(p.name)}</label>`).join("")
-    : '<div style="font-size:12px;color:#525e3c">Create places in "Bus Stage & Places" first.</div>';
+    ? sortedPlaces.map(p => `<label class="place-check-item"><input type="checkbox" value="${esc(p.name)}" ${curChecked.has(p.name) ? "checked" : ""}> ${esc(p.name)} (₹${Number(p.fare||0)})</label>`).join("")
+    : '<div style="font-size:12px;color:#525e3c">Add places inside a Stage above first.</div>';
 
   const busOpts = buses.map(b => `<option value="${esc(b.id)}">${esc(b.busNo)} (${esc(b.reg)})</option>`).join("");
   $("liveBusSelect").innerHTML = busOpts; $("stBusSelect").innerHTML = busOpts; $("rtBusSelect").innerHTML = busOpts;
@@ -1247,13 +1315,36 @@ function renderAll(){
     return `<tr><td><span class="badge bus">${b?esc(b.busNo):"-"}</span></td><td><strong>${esc(r.name)}</strong></td><td>${esc(r.stops||"-")}</td><td>${esc(r.time||"-")}</td><td><button class="btn sm edit" data-edit-rt="${esc(r.id)}">Edit</button> <button class="btn sm del" data-del-rt="${esc(r.id)}">Del</button></td></tr>`;
   }).join("") || '<tr><td colspan="5">No routes</td></tr>';
 
+  /* Students Class & Division Filter */
+  const curCls = $("studClassFilter").value;
+  const curDiv = $("studDivFilter").value;
+  const uniqueClasses = [...new Set(students.map(s => (s.cls || "").trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, undefined, {numeric:true}));
+  const uniqueDivs = [...new Set(students.map(s => (s.div || "").trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+  $("studClassFilter").innerHTML = '<option value="">-- Select Class --</option>' + uniqueClasses.map(c => `<option value="${esc(c)}">Class ${esc(c)}</option>`).join("");
+  $("studDivFilter").innerHTML = '<option value="">All Divisions</option>' + uniqueDivs.map(d => `<option value="${esc(d)}">Div ${esc(d)}</option>`).join("");
+  if(curCls) $("studClassFilter").value = curCls;
+  if(curDiv) $("studDivFilter").value = curDiv;
+
   const q = $("studSearch").value.trim().toLowerCase();
-  const fStuds = students.filter(s => !q || s.name.toLowerCase().includes(q) || s.adm.toLowerCase().includes(q) || s.place.toLowerCase().includes(q));
-  $("studTotalCount").textContent = fStuds.length;
-  $("studTableBody").innerHTML = fStuds.map(s => {
-    const b = buses.find(x => x.id === s.busId);
-    return `<tr><td><strong>${esc(s.adm)}</strong></td><td>${esc(s.name)}</td><td>${esc(s.cls)}-${esc(s.div)}</td><td>${esc(s.place)}</td><td><span class="badge bus">${b?esc(b.busNo):"-"}</span></td><td>${esc(s.trip||"1st Trip")}</td><td>${esc(s.phone)}</td><td><button class="btn sm edit" data-edit-st="${esc(s.id)}">Edit</button> <button class="btn sm del" data-del-st="${esc(s.id)}">Del</button></td></tr>`;
-  }).join("") || '<tr><td colspan="8">No students</td></tr>';
+  const selCls = $("studClassFilter").value;
+  const selDiv = $("studDivFilter").value;
+
+  if(!selCls && !q){
+    $("studTotalCount").textContent = "0";
+    $("studTableBody").innerHTML = '<tr><td colspan="8" style="color:#525e3c;font-weight:700;padding:14px">ആ ക്ലാസ്സിലെ കുട്ടികളെ മാത്രം കാണാൻ മുകളിൽ നിന്നും ഒരു Class സെലക്ട് ചെയ്യുക (അല്ലെങ്കിൽ Search ചെയ്യുക).</td></tr>';
+  }else{
+    const fStuds = students.filter(s => {
+      const mCls = !selCls || (s.cls || "").trim() === selCls;
+      const mDiv = !selDiv || (s.div || "").trim() === selDiv;
+      const mQ = !q || s.name.toLowerCase().includes(q) || s.adm.toLowerCase().includes(q) || (s.place||"").toLowerCase().includes(q);
+      return mCls && mDiv && mQ;
+    });
+    $("studTotalCount").textContent = fStuds.length;
+    $("studTableBody").innerHTML = fStuds.map(s => {
+      const b = buses.find(x => x.id === s.busId);
+      return `<tr><td><strong>${esc(s.adm)}</strong></td><td>${esc(s.name)}</td><td>${esc(s.cls)}-${esc(s.div)}</td><td>${esc(s.place)}</td><td><span class="badge bus">${b?esc(b.busNo):"-"}</span></td><td>${esc(s.trip||"1st Trip")}</td><td>${esc(s.phone)}</td><td><button class="btn sm edit" data-edit-st="${esc(s.id)}">Edit</button> <button class="btn sm del" data-del-st="${esc(s.id)}">Del</button></td></tr>`;
+    }).join("") || '<tr><td colspan="8">No students found in this Class / Division.</td></tr>';
+  }
 
   const curAttBus = currentSession?.role === "driver" ? currentSession.busId : $("attBusFilter").value;
   $("attBusFilter").innerHTML = (currentSession?.role === "driver" ? "" : '<option value="">All Buses</option>') + busOpts;
@@ -1274,6 +1365,7 @@ function renderAll(){
     }).join("") || '<tr><td colspan="6">No students</td></tr>';
   }
 
+  /* OD ALLOWANCE — ONE SHEET LIST (SL ORDER) */
   $("odNextVoucherPreview").value = "Voucher #" + getNextVoucherNo();
   $("odSumText").textContent = totalOd.toFixed(2);
 
@@ -1281,13 +1373,19 @@ function renderAll(){
     selectedVoucherId = odVouchers[odVouchers.length - 1].id;
   }
 
-  $("odVoucherFileButtons").innerHTML = odVouchers.length
+  $("odSheetListBody").innerHTML = odVouchers.length
     ? odVouchers.map((v, idx) => {
         const num = v.voucherNo || (idx + 1);
+        const vSum = v.items.reduce((a,b) => a + (Number(b.fare)||0), 0);
         const activeCls = v.id === selectedVoucherId ? "active" : "";
-        return `<button type="button" class="voucher-file-btn ${activeCls}" data-vch-id="${esc(v.id)}">📁 Voucher #${num} (${esc(v.date)})</button>`;
+        return `<tr class="od-sheet-row ${activeCls}" data-vch-id="${esc(v.id)}">
+          <td><strong>Voucher No ${num}</strong></td>
+          <td>${esc(v.date)}</td>
+          <td>${v.items.length} Staff</td>
+          <td><strong>₹${vSum.toFixed(2)}</strong></td>
+        </tr>`;
       }).join("")
-    : '<div style="font-size:13px;color:#525e3c">No vouchers saved yet.</div>';
+    : '<tr><td colspan="4" style="color:#525e3c">No vouchers saved yet.</td></tr>';
 
   const activeVoucher = odVouchers.find(v => v.id === selectedVoucherId);
   if(activeVoucher){
@@ -1295,7 +1393,7 @@ function renderAll(){
     const vSum = activeVoucher.items.reduce((a,b) => a + (Number(b.fare)||0), 0);
     $("odActiveVoucherView").innerHTML = `<div class="voucher-sheet-box">
       <div class="voucher-sheet-top">
-        <span>Voucher #${vNum} • Date: ${esc(activeVoucher.date)} • Staff: ${activeVoucher.items.length}</span>
+        <span>Voucher No ${vNum} • Date: ${esc(activeVoucher.date)} • Assigned Staff: ${activeVoucher.items.length}</span>
         <span>Total: ₹${vSum.toFixed(2)}</span>
       </div>
       <div class="tablewrap">
