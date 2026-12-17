@@ -7,25 +7,29 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg-dark:#14121d;
-  --bg-panel:#1c1927;
-  --card-bg:#231f31;
-  --card-border:#352f49;
-  --accent-pink:#f05a8e;
-  --accent-purple:#8f6bf4;
-  --accent-blue:#5c8df6;
-  --grad-main:linear-gradient(135deg,#f05a8e 0%,#8f6bf4 100%);
-  --grad-blue:linear-gradient(135deg,#8f6bf4 0%,#5c8df6 100%);
-  --text-main:#f3f1fa;
-  --text-muted:#9f98b8;
-  --green:#2ecc71;
-  --red:#ff5e6c;
+  --olive-dark:#2f3b18;
+  --olive:#4d5d2b;
+  --olive-mid:#637538;
+  --olive-light:#eef2e3;
+  --sage-card:rgba(244,247,236,0.95);
+  --cream-card:rgba(251,248,239,0.95);
+  --mint-card:rgba(237,246,240,0.95);
+  --sand-card:rgba(250,242,230,0.95);
+  --green:#2e7d32;
+  --red:#c62828;
+  --border:#b7c29a;
+  --text:#1e2611;
+  --muted:#525e3c;
 }
 body{
   margin:0;
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
-  background:var(--bg-dark);
-  color:var(--text-main);
+  background-image:url('1000472044.jpg'), linear-gradient(135deg,#2f3b18 0%,#4d5d2b 100%);
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+  color:var(--text);
 }
 
 /* Login Screen */
@@ -33,348 +37,253 @@ body{
   position:relative;
   min-height:100vh;
   width:100%;
-  background:radial-gradient(circle at top right, rgba(240,90,142,0.18), transparent 45%),
-             radial-gradient(circle at bottom left, rgba(143,107,244,0.2), transparent 50%),
-             var(--bg-dark);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
+  background-image:url('1000472044.jpg'), linear-gradient(135deg,#2f3b18 0%,#4d5d2b 100%);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  overflow:hidden;
 }
+.login-overlay{position:absolute;inset:0;background:transparent}
 .login-card{
-  width:380px;
-  max-width:100%;
-  background:var(--card-bg);
-  border:1px solid var(--card-border);
+  position:absolute;
+  z-index:2;
+  top:18vh;
+  right:6%;
+  left:auto;
+  width:360px;
+  max-width:92%;
+  background:rgba(30,38,17,0.25);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  border:1.5px solid rgba(255,255,255,0.55);
   border-radius:18px;
-  padding:22px 20px;
-  box-shadow:0 18px 40px rgba(0,0,0,0.45);
+  padding:18px 16px;
+  color:#ffffff;
+  box-shadow:0 14px 32px rgba(0,0,0,0.28);
 }
-.role-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin:14px 0;
+.login-card label{color:#ffffff;text-shadow:0 1px 3px rgba(0,0,0,0.85)}
+.login-card input,.login-card select{
+  background:rgba(255,255,255,0.84);color:#1e2611;border-color:rgba(255,255,255,0.8);
 }
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
 .role-btn{
-  padding:10px 6px;
-  border:1px solid var(--card-border);
-  border-radius:10px;
-  background:var(--bg-panel);
-  font-weight:700;
-  font-size:13px;
-  color:var(--text-muted);
-  cursor:pointer;
+  padding:10px 6px;border:1.5px solid rgba(255,255,255,0.55);border-radius:11px;
+  background:rgba(30,38,17,0.28);font-weight:800;font-size:13px;color:#ffffff;
+  text-shadow:0 1px 2px rgba(0,0,0,0.75);cursor:pointer;
 }
-.role-btn.active{
-  border-color:transparent;
-  background:var(--grad-main);
-  color:#fff;
-}
+.role-btn.active{border-color:#e4f2a8;background:rgba(99,117,56,0.88);color:#ffffff}
 
-/* Layout */
-.app-layout{
-  display:flex;
-  min-height:100vh;
-}
+/* Sidebar + Main Olive Layout */
+.app-layout{display:flex;min-height:100vh}
 .sidebar{
-  width:235px;
-  flex-shrink:0;
-  background:var(--bg-panel);
-  border-right:1px solid var(--card-border);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  position:sticky;
-  top:0;
-  height:100vh;
-  z-index:100;
+  width:235px;flex-shrink:0;
+  background:linear-gradient(180deg,rgba(58,72,30,0.96) 0%,rgba(40,51,19,0.98) 100%);
+  color:#f3f7e8;display:flex;flex-direction:column;justify-content:space-between;
+  position:sticky;top:0;height:100vh;box-shadow:3px 0 12px rgba(30,38,17,.16);z-index:100;
 }
 .sidebar-brand{
-  padding:16px 14px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  border-bottom:1px solid var(--card-border);
+  background:rgba(0,0,0,0.22);padding:14px 12px;
+  display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.12);
 }
 .brand-icon{
-  width:36px;height:36px;border-radius:10px;
-  background:var(--grad-main);color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-size:18px;font-weight:900;flex-shrink:0;
+  width:36px;height:36px;border-radius:9px;background:#b8cc66;color:#1e2611;
+  display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;flex-shrink:0;
 }
 .brand-name{font-size:14.5px;font-weight:800;color:#fff;line-height:1.2}
-.brand-tag{font-size:11px;color:var(--text-muted);margin-top:2px}
+.brand-tag{font-size:11px;color:#d6e3a8;margin-top:2px}
 
-.nav-list{
-  padding:12px 8px;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-  overflow-y:auto;
-}
+.nav-list{padding:10px 8px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
 .nav-btn{
-  width:100%;
-  text-align:left;
-  border:0;
-  border-radius:10px;
-  padding:10px 12px;
-  font-size:13px;
-  font-weight:600;
-  background:transparent;
-  color:var(--text-muted);
-  cursor:pointer;
-  transition:.15s;
+  width:100%;text-align:left;border:0;border-radius:9px;padding:10px 12px;
+  font-size:13px;font-weight:700;background:transparent;color:#e4edd0;cursor:pointer;transition:.15s;
 }
-.nav-btn:hover{
-  background:rgba(255,255,255,0.06);
-  color:#fff;
-}
-.nav-btn.active{
-  background:var(--grad-main);
-  color:#fff;
-  font-weight:700;
-}
+.nav-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav-btn.active{background:#8ca344;color:#17200a;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.2)}
 
-.sidebar-foot{
-  padding:12px;
-  border-top:1px solid var(--card-border);
-}
-.session-pill{
-  font-size:11.5px;
-  font-weight:700;
-  color:#d9d2f7;
-  margin-bottom:8px;
-  text-align:center;
-}
-.logout-btn{
-  width:100%;
-  background:rgba(255,94,108,0.16);
-  color:#ff8691;
-  border:1px solid rgba(255,94,108,0.35);
-  padding:8px;
-  border-radius:9px;
-  font-size:12.5px;
-  font-weight:700;
-  cursor:pointer;
-}
+.sidebar-foot{padding:12px;border-top:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25)}
+.session-pill{font-size:11.5px;font-weight:800;color:#e2f0a8;margin-bottom:8px;text-align:center}
+.logout-btn{width:100%;background:#b91c1c;color:#fff;border:0;padding:8px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer}
 
 .main-area{
-  flex:1;
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  background:radial-gradient(circle at top right, rgba(143,107,244,0.10), transparent 40%), var(--bg-dark);
+  flex:1;min-width:0;display:flex;flex-direction:column;
+  background-image:url('1000472044.jpg'), linear-gradient(180deg,rgba(238,243,226,0.88) 0%,rgba(229,236,212,0.92) 100%);
+  background-size:cover;background-position:center;background-attachment:fixed;
 }
 .topbar{
-  background:rgba(28,25,39,0.88);
-  backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--card-border);
-  padding:12px 16px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  position:sticky;
-  top:0;
-  z-index:90;
+  background:linear-gradient(90deg,rgba(77,93,43,0.96) 0%,rgba(99,118,56,0.96) 100%);
+  color:#ffffff;border-bottom:1px solid #3c4a20;padding:12px 16px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:90;
 }
-.topbar-title{margin:0;font-size:17px;font-weight:800;color:#fff}
-.topbar-sub{font-size:12px;color:var(--text-muted)}
-.sync-badge{
-  font-size:11.5px;font-weight:700;
-  padding:5px 11px;border-radius:999px;
-  background:rgba(255,255,255,0.08);color:#e4dff5;
-}
-.sync-badge.ok{background:rgba(46,204,113,0.2);color:#58e692;border:1px solid rgba(46,204,113,0.4)}
-.sync-badge.err{background:rgba(255,94,108,0.2);color:#ff8691;border:1px solid rgba(255,94,108,0.4)}
+.topbar-title{margin:0;font-size:17px;font-weight:800;color:#ffffff}
+.topbar-sub{font-size:12px;color:#e7f0ce}
+.sync-badge{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.2);color:#fff}
+.sync-badge.ok{background:#2e7d32;color:#fff}
+.sync-badge.err{background:#c62828;color:#fff}
 
-.wrap{
-  max-width:1160px;
-  width:100%;
-  margin:0 auto;
-  padding:16px 14px 48px;
-}
+.wrap{max-width:1140px;width:100%;margin:0 auto;padding:14px 12px 48px}
 
 .card{
-  background:var(--card-bg);
-  border-radius:14px;
-  padding:15px;
-  margin-bottom:13px;
-  border:1px solid var(--card-border);
-  box-shadow:0 6px 20px rgba(0,0,0,0.25);
+  background:var(--sage-card);border-radius:13px;padding:14px;margin-bottom:12px;
+  box-shadow:0 3px 10px rgba(47,59,24,.10);border:1.5px solid var(--border);
 }
+.card.warm{background:var(--cream-card);border-color:#d8c99b}
+.card.mint{background:var(--mint-card);border-color:#a8ccb4}
+.card.sand{background:var(--sand-card);border-color:#d9be98}
+
 .card-head{
   display:flex;justify-content:space-between;align-items:center;
-  gap:8px;flex-wrap:wrap;
-  margin-bottom:12px;padding-bottom:9px;
-  border-bottom:1px solid var(--card-border);
+  gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(77,93,43,0.18);
 }
-.card-head h3{margin:0;font-size:15.5px;font-weight:800;color:#fff}
+.card-head h3{margin:0;font-size:15.5px;font-weight:800;color:var(--olive-dark)}
 
 .subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .subtab-btn{
-  border:1px solid var(--card-border);
-  background:var(--bg-panel);
-  color:var(--text-muted);
-  padding:8px 14px;border-radius:9px;
-  font-size:13px;font-weight:700;cursor:pointer;
+  border:1.5px solid var(--olive);background:rgba(227,235,208,0.94);color:var(--olive-dark);
+  padding:8px 14px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;
 }
-.subtab-btn.active{background:var(--grad-main);color:#fff;border-color:transparent}
+.subtab-btn.active{background:var(--olive);color:#ffffff}
 
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:13px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
 .kpi{
-  background:var(--card-bg);border-radius:14px;padding:14px;
-  border:1px solid var(--card-border);position:relative;overflow:hidden;
+  background:rgba(233,240,216,0.94);border-radius:12px;padding:13px;
+  border:1.5px solid #b5c48e;border-top:4px solid var(--olive);
 }
-.kpi::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--grad-main);
-}
-.kpi.blue::after{background:var(--grad-blue)}
-.kpi.green::after{background:linear-gradient(90deg,#2ecc71,#00b894)}
-.kpi.red::after{background:linear-gradient(90deg,#ff5e6c,#f05a8e)}
-.kpi-label{font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:5px}
-.kpi-val{font-size:21px;font-weight:800;color:#fff}
+.kpi.amber{background:rgba(247,241,217,0.94);border-color:#d7c688;border-top-color:#8c7a2b}
+.kpi.green{background:rgba(228,242,231,0.94);border-color:#9ec7a7;border-top-color:#2e7d32}
+.kpi.red{background:rgba(248,230,226,0.94);border-color:#dfa59c;border-top-color:#b91c1c}
+.kpi-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.kpi-val{font-size:20px;font-weight:800;color:var(--olive-dark)}
 
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .field{margin-bottom:10px}
-label{display:block;font-size:12px;font-weight:600;color:#c9c3df;margin-bottom:4px}
+label{display:block;font-size:12px;font-weight:700;color:#2f3b18;margin-bottom:4px}
 input,select,textarea{
-  width:100%;padding:9px 11px;
-  border:1px solid var(--card-border);border-radius:9px;
-  font-size:13.5px;color:#fff;background:#161321;font-family:inherit;
+  width:100%;padding:9px 10px;border:1.5px solid #9eae79;border-radius:9px;
+  font-size:13.5px;color:var(--text);background:rgba(249,251,244,0.96);font-family:inherit;
 }
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent-purple)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--olive)}
 
 .btn{
-  padding:10px 12px;border:0;border-radius:9px;
-  font-size:13.5px;font-weight:700;color:#fff;
-  background:var(--grad-main);cursor:pointer;width:100%;
+  padding:10px 12px;border:0;border-radius:9px;font-size:13.5px;font-weight:700;
+  color:#fff;background:var(--olive);cursor:pointer;width:100%;
 }
-.btn.blue{background:var(--grad-blue)}
-.btn.green{background:linear-gradient(135deg,#2ecc71,#16a085)}
-.btn.red{background:linear-gradient(135deg,#ff5e6c,#d63031)}
-.btn.gray{background:#342e48;color:#e3ddf5}
-.btn.sm{width:auto;padding:6px 10px;font-size:11.5px;border-radius:7px}
-.btn.edit{background:rgba(92,141,246,0.2);color:#9bbaff;border:1px solid rgba(92,141,246,0.35)}
-.btn.del{background:rgba(255,94,108,0.2);color:#ff8691;border:1px solid rgba(255,94,108,0.35)}
+.btn.green{background:#386624}
+.btn.amber{background:#8a7724;color:#fff}
+.btn.red{background:#b91c1c}
+.btn.gray{background:#5b6643}
+.btn.sm{width:auto;padding:6px 9px;font-size:11.5px;border-radius:7px}
+.btn.edit{background:#dce7c3;color:#283412}
+.btn.del{background:#f7d4ce;color:#a91d1d}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-.tablewrap{overflow-x:auto;border:1px solid var(--card-border);border-radius:10px}
-table{width:100%;border-collapse:collapse;min-width:640px}
+/* Multi-staff OD batch rows */
+.od-batch-row{
+  display:grid;
+  grid-template-columns:120px 1.2fr 1.2fr 1.3fr 110px 42px;
+  gap:8px;
+  align-items:center;
+  background:rgba(255,255,255,0.65);
+  padding:8px;
+  border-radius:9px;
+  border:1px solid #b5c48e;
+  margin-bottom:8px;
+}
+
+.tablewrap{overflow-x:auto;border:1.5px solid #8c9e64;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:580px}
 th{
-  background:#191625;color:#d6cff0;font-size:11.5px;font-weight:700;
-  padding:9px 7px;text-align:center;border-bottom:1px solid var(--card-border);
+  background:#d4e0b8;color:#1e2611;font-size:11.5px;font-weight:800;
+  padding:7px 6px;text-align:center;border:1px solid #96a86e;
 }
 td{
-  padding:8px 7px;border-bottom:1px solid rgba(255,255,255,0.06);
-  font-size:13px;text-align:center;color:#efeefa;
+  padding:6px 6px;border:1px solid #b6c496;
+  font-size:12.5px;text-align:center;background:rgba(247,250,240,0.94);
 }
-tr:last-child td{border-bottom:0}
 
-.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
-.badge.bus{background:rgba(143,107,244,0.2);color:#cdb9ff;border:1px solid rgba(143,107,244,0.35)}
-.badge.parent-go{background:rgba(255,94,108,0.2);color:#ff949e;border:1px solid rgba(255,94,108,0.4)}
-.badge.present{background:rgba(46,204,113,0.2);color:#65eb9d}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.badge.bus{background:#e7ecc2;color:#3d4b18;border:1px solid #b5c27b}
+.badge.parent-go{background:#fde2de;color:#a91d1d;border:1px solid #f29d93}
+.badge.present{background:#d9f0df;color:#1f6629}
 
 .alert-box{
-  background:rgba(255,94,108,0.14);border:1px solid rgba(255,94,108,0.4);color:#ff9ca5;
-  padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:13px;font-weight:700;
+  background:rgba(253,232,228,0.95);border:1.5px solid #e8998e;color:#8e1919;
+  padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:13px;font-weight:700;
 }
 .live-box{
-  background:linear-gradient(135deg,rgba(143,107,244,0.16),rgba(92,141,246,0.14));
-  border:1px solid rgba(143,107,244,0.4);
+  background:rgba(235,243,218,0.95);border:1.5px solid #8fa35e;
   border-radius:12px;padding:12px;margin-bottom:12px;
 }
 .report-banner{
-  background:#191625;
-  border:1px solid var(--card-border);
-  border-radius:10px;
-  padding:10px 12px;
-  margin-bottom:10px;
-  color:#efeefa;
+  background:rgba(231,240,210,0.96);border:1.5px solid #96ab65;
+  border-radius:10px;padding:8px 12px;margin-bottom:10px;color:#1e2611;
 }
-.sig-cell{min-width:95px;height:28px}
+.od-group-card{
+  background:rgba(255,255,255,0.78);
+  border:1.5px solid #8c9e64;
+  border-radius:10px;
+  padding:10px;
+  margin-bottom:12px;
+}
+.od-group-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;font-weight:800;color:#2f3b18;margin-bottom:6px;
+}
+.sig-cell{min-width:95px;height:26px}
 
 #toast{
   position:fixed;bottom:18px;left:50%;
   transform:translateX(-50%) translateY(20px);
-  background:#2b2540;color:#fff;padding:10px 16px;
+  background:var(--olive-dark);color:#fff;padding:10px 16px;
   border-radius:10px;font-size:13px;font-weight:700;
   z-index:9999;opacity:0;pointer-events:none;transition:.25s;
-  border:1px solid var(--accent-purple);
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#toast.ok{background:#1b4d34;border-color:#2ecc71}
-#toast.err{background:#5a1f28;border-color:#ff5e6c}
+#toast.ok{background:#2e6f27}
+#toast.err{background:#b91c1c}
 
 .hide{display:none!important}
 
 /* FIXED PRINT STYLES — NO WHITE PAGE */
 @media print{
-  @page{size:A4 portrait;margin:8mm}
+  @page{size:A4 portrait;margin:7mm}
   html,body{
-    background:#ffffff!important;
-    color:#000000!important;
-    height:auto!important;
-    overflow:visible!important;
+    background:#ffffff!important;background-image:none!important;
+    color:#000000!important;height:auto!important;overflow:visible!important;
   }
-  .no-print,.sidebar,.topbar,.subtabs,#loginScreen,#toast{
-    display:none!important;
-  }
+  .no-print,.sidebar,.topbar,.subtabs,#loginScreen,#toast{display:none!important}
   .app-layout,.main-area,.wrap{
-    display:block!important;
-    width:100%!important;
-    max-width:100%!important;
-    margin:0!important;
-    padding:0!important;
-    background:#ffffff!important;
+    display:block!important;width:100%!important;max-width:100%!important;
+    margin:0!important;padding:0!important;background:#ffffff!important;background-image:none!important;
   }
-  section:not(#tab-report){
-    display:none!important;
+  section:not(#tab-report){display:none!important}
+  #tab-report{display:block!important}
+  #tab-report > .card.hide{display:none!important}
+  .card,.report-banner,.od-group-card{
+    background:#ffffff!important;color:#000000!important;
+    border:1px solid #000000!important;box-shadow:none!important;
+    padding:7px!important;margin:0 0 8px 0!important;
+    page-break-inside:avoid;
   }
-  #tab-report{
-    display:block!important;
-  }
-  #tab-report > .card.hide{
-    display:none!important;
-  }
-  .card,.report-banner{
-    background:#ffffff!important;
-    color:#000000!important;
-    border:1px solid #000000!important;
-    box-shadow:none!important;
-    padding:8px!important;
-    margin:0 0 6px 0!important;
-  }
+  .od-group-card{page-break-after:always}
+  .od-group-card:last-child{page-break-after:auto}
   .report-banner{text-align:center}
-  .card-head{
-    border-bottom:1px solid #000!important;
-    margin-bottom:6px!important;
-    padding-bottom:4px!important;
-  }
-  .card-head h3{color:#000!important;font-size:14px!important}
+  .card-head{border-bottom:1px solid #000!important;margin-bottom:6px!important;padding-bottom:4px!important}
+  .card-head h3,.od-group-head{color:#000!important;font-size:13.5px!important}
   .tablewrap{border:1px solid #000!important;overflow:visible!important;border-radius:0!important}
   table{width:100%!important;min-width:0!important;border-collapse:collapse!important}
   th,td{
-    border:1px solid #000000!important;
-    color:#000000!important;
-    background:#ffffff!important;
-    font-size:10.5px!important;
-    padding:4px 4px!important;
-    text-align:center!important;
+    border:1px solid #000000!important;color:#000000!important;
+    background:#ffffff!important;font-size:10.5px!important;padding:4px!important;text-align:center!important;
   }
-  th{background:#e9e9e9!important;font-weight:700!important}
+  th{background:#e8eee0!important;font-weight:800!important}
   .badge{border:0!important;background:transparent!important;color:#000!important;padding:0!important}
-  .sig-cell{height:24px!important;min-width:80px!important}
-  .print-only{display:table-cell!important}
-  th.print-only{display:table-cell!important}
+  .sig-cell{height:24px!important;min-width:85px!important}
 }
-.print-only{display:none}
 
 @media (max-width:860px){
+  .login-card{position:relative;top:auto;right:auto;left:auto;width:100%;margin:28px auto;max-width:390px}
   .app-layout{flex-direction:column}
   .sidebar{width:100%;height:auto;position:sticky;top:0}
   .nav-list{flex-direction:row;overflow-x:auto;padding:8px;gap:6px}
@@ -383,13 +292,14 @@ tr:last-child td{border-bottom:0}
   .session-pill{margin-bottom:0;text-align:left}
   .logout-btn{width:auto;padding:6px 12px}
   .topbar{position:static}
+  .od-batch-row{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
   .kpi-grid{grid-template-columns:repeat(2,1fr)}
   .grid-3,.grid-4{grid-template-columns:1fr 1fr}
 }
 @media (max-width:480px){
-  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .grid-2,.grid-3,.grid-4,.od-batch-row{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -397,11 +307,12 @@ tr:last-child td{border-bottom:0}
 
 <!-- LOGIN SCREEN -->
 <div id="loginScreen" class="login-wrap">
+  <div class="login-overlay"></div>
   <div class="login-card">
     <div style="text-align:center">
-      <div style="font-size:36px">🚌</div>
-      <h2 style="margin:6px 0 2px;font-size:20px;color:#fff" id="loginSchoolTitle">SCHOOL BUS PORTAL</h2>
-      <div style="font-size:12.5px;color:var(--text-muted)">Select Login Role</div>
+      <div style="font-size:34px">🚌</div>
+      <h2 style="margin:6px 0 2px;font-size:20px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85)" id="loginSchoolTitle">SCHOOL BUS PORTAL</h2>
+      <div style="font-size:12.5px;color:#f5fae6;text-shadow:0 1px 3px rgba(0,0,0,.85)">Select Login Role</div>
     </div>
 
     <div class="role-grid">
@@ -411,46 +322,28 @@ tr:last-child td{border-bottom:0}
     </div>
 
     <div id="loginFormAdmin">
-      <div class="field">
-        <label>Admin Password</label>
-        <input id="adminPassInput" type="password" placeholder="Enter admin password" value="1234">
-      </div>
+      <div class="field"><label>Admin Password</label><input id="adminPassInput" type="password" value="1234"></div>
     </div>
 
     <div id="loginFormDriver" class="hide">
-      <div class="field">
-        <label>Select Bus / Driver</label>
-        <select id="loginDriverSelect"></select>
-      </div>
-      <div class="field">
-        <label>Driver Password</label>
-        <input id="driverPassInput" type="password" placeholder="Enter driver password" value="1234">
-      </div>
+      <div class="field"><label>Select Bus / Driver</label><select id="loginDriverSelect"></select></div>
+      <div class="field"><label>Driver Password</label><input id="driverPassInput" type="password" value="1234"></div>
     </div>
 
     <div id="loginFormParent" class="hide">
-      <div class="field">
-        <label>Student Admission No</label>
-        <input id="parentAdmInput" placeholder="e.g. ADM-101">
-      </div>
-      <div class="field">
-        <label>Parent Phone Number</label>
-        <input id="parentPhoneInput" type="tel" placeholder="Enter registered phone">
-      </div>
-      <div class="field">
-        <label>Parent Password</label>
-        <input id="parentPassInput" type="password" placeholder="Enter parent password" value="1234">
-      </div>
+      <div class="field"><label>Student Admission No</label><input id="parentAdmInput" placeholder="e.g. ADM-101"></div>
+      <div class="field"><label>Parent Phone Number</label><input id="parentPhoneInput" type="tel" placeholder="Enter registered phone"></div>
+      <div class="field"><label>Parent Password</label><input id="parentPassInput" type="password" value="1234"></div>
     </div>
 
-    <button type="button" class="btn" id="btnDoLogin" style="margin-top:8px;font-size:15px">Login</button>
-    <div style="margin-top:12px;font-size:11.5px;color:var(--text-muted);text-align:center">
+    <button type="button" class="btn green" id="btnDoLogin" style="margin-top:6px;font-size:15px">Login</button>
+    <div style="margin-top:10px;font-size:11.5px;color:#ffffff;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.85)">
       Demo Parent: <strong>ADM-101</strong> / <strong>9447123456</strong> / Pass <strong>1234</strong>
     </div>
   </div>
 </div>
 
-<!-- MAIN APP -->
+<!-- MAIN APP WITH SIDEBAR -->
 <div id="appShell" class="app-layout hide">
   <aside class="sidebar no-print">
     <div>
@@ -458,7 +351,7 @@ tr:last-child td{border-bottom:0}
         <div class="brand-icon">🚌</div>
         <div>
           <div class="brand-name" id="sideSchoolName">SCHOOL BUS</div>
-          <div class="brand-tag">Smart Transport Portal</div>
+          <div class="brand-tag">Olive Transport System</div>
         </div>
       </div>
 
@@ -494,84 +387,54 @@ tr:last-child td{border-bottom:0}
       <!-- 1. HOME -->
       <section id="tab-home">
         <div class="kpi-grid no-print">
-          <div class="kpi blue">
-            <div class="kpi-label">Total Buses</div>
-            <div class="kpi-val" id="kpiBuses">0</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-label">Total Students</div>
-            <div class="kpi-val" id="kpiStudents">0</div>
-          </div>
-          <div class="kpi green">
-            <div class="kpi-label">Going With Parent Today</div>
-            <div class="kpi-val" id="kpiParentPick">0</div>
-          </div>
-          <div class="kpi red">
-            <div class="kpi-label">Total OD Allowance</div>
-            <div class="kpi-val" id="kpiOdTotal">₹0</div>
-          </div>
+          <div class="kpi amber"><div class="kpi-label">Total Buses</div><div class="kpi-val" id="kpiBuses">0</div></div>
+          <div class="kpi"><div class="kpi-label">Total Students</div><div class="kpi-val" id="kpiStudents">0</div></div>
+          <div class="kpi green"><div class="kpi-label">Going With Parent Today</div><div class="kpi-val" id="kpiParentPick">0</div></div>
+          <div class="kpi red"><div class="kpi-label">Total OD Allowance</div><div class="kpi-val" id="kpiOdTotal">₹0</div></div>
         </div>
 
         <div id="driverAlertBanner" class="alert-box hide no-print"></div>
 
         <!-- LIVE BUS STATUS FOR PARENTS & DRIVERS -->
-        <div class="live-box no-print" id="liveBusWidget">
+        <div class="live-box no-print">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-            <strong style="color:#fff;font-size:14.5px">📍 Live Bus Status &amp; Location</strong>
-            <span id="liveLastUpdated" style="font-size:11.5px;color:var(--text-muted)">Not updated yet</span>
+            <strong style="color:#2f3b18;font-size:14.5px">📍 Live Bus Location &amp; Stop Status</strong>
+            <span id="liveLastUpdated" style="font-size:11.5px;color:#525e3c;font-weight:700">Not updated yet</span>
           </div>
           <div id="liveParentView" class="hide">
-            <div id="liveBusStatusText" style="font-size:13.5px;color:#fff;margin-bottom:6px"></div>
-            <a id="liveMapLink" href="#" target="_blank" class="btn sm blue hide" style="text-decoration:none;display:inline-block">Open in Google Maps</a>
+            <div id="liveBusStatusText" style="font-size:13.5px;color:#1e2611;margin-bottom:6px"></div>
+            <a id="liveMapLink" href="#" target="_blank" class="btn sm green hide" style="text-decoration:none;display:inline-block">Open in Google Maps</a>
           </div>
           <div id="liveDriverControls" class="hide">
             <div class="grid-3">
-              <div class="field" style="margin-bottom:0">
-                <label>Select Bus</label>
-                <select id="liveBusSelect"></select>
-              </div>
-              <div class="field" style="margin-bottom:0">
-                <label>Current Stop / Status</label>
-                <input id="liveStopInput" placeholder="e.g. Reached Town Junction">
-              </div>
+              <div class="field" style="margin-bottom:0"><label>Select Bus</label><select id="liveBusSelect"></select></div>
+              <div class="field" style="margin-bottom:0"><label>Current Stop / Status</label><input id="liveStopInput" placeholder="e.g. Reached Town Junction"></div>
               <div style="display:flex;gap:8px;align-items:end">
-                <button type="button" class="btn blue" id="btnUpdateStop">Update Stop</button>
+                <button type="button" class="btn" id="btnUpdateStop">Update Stop</button>
                 <button type="button" class="btn green" id="btnShareGps">Share GPS</button>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="card no-print" id="homeSchoolEditCard">
+        <div class="card warm no-print" id="homeSchoolEditCard">
           <div class="card-head"><h3>School Details &amp; Full Address</h3></div>
           <div class="grid-2">
-            <div class="field">
-              <label>School Name</label>
-              <input id="homeSchoolName" placeholder="Enter school name">
-            </div>
-            <div class="field">
-              <label>School Full Address</label>
-              <input id="homeSchoolAddress" placeholder="Enter full school address, PIN, phone">
-            </div>
+            <div class="field"><label>School Name</label><input id="homeSchoolName" placeholder="Enter school name"></div>
+            <div class="field"><label>School Full Address</label><input id="homeSchoolAddress" placeholder="Enter full school address, PIN, phone"></div>
           </div>
-          <button type="button" class="btn" id="btnSaveHomeSchool" style="max-width:240px">Save School Address</button>
+          <button type="button" class="btn green" id="btnSaveHomeSchool" style="max-width:240px">Save School Address</button>
         </div>
 
-        <div class="card">
+        <div class="card mint">
           <div class="card-head"><h3>Bus Fleet &amp; Route Overview</h3></div>
-          <div style="margin-bottom:8px;font-size:12.5px;color:var(--text-muted)">
-            <strong>School:</strong> <span id="homeDispSchool" style="color:#fff"></span> • <strong>Address:</strong> <span id="homeDispAddress" style="color:#fff"></span>
+          <div style="margin-bottom:8px;font-size:12.5px;color:#2f3b18">
+            <strong>School:</strong> <span id="homeDispSchool"></span> • <strong>Address:</strong> <span id="homeDispAddress"></span>
           </div>
           <div class="tablewrap">
             <table>
               <thead>
-                <tr>
-                  <th>Bus No</th>
-                  <th>Reg. No</th>
-                  <th>Driver &amp; Cleaner</th>
-                  <th>Route / Live Status</th>
-                  <th>Students</th>
-                </tr>
+                <tr><th>Bus No</th><th>Reg. No</th><th>Driver &amp; Cleaner</th><th>Route / Live Status</th><th>Students</th></tr>
               </thead>
               <tbody id="homeBusOverview"></tbody>
             </table>
@@ -581,35 +444,17 @@ tr:last-child td{border-bottom:0}
 
       <!-- 2. STUDENTS -->
       <section id="tab-students" class="hide">
-        <div class="card">
+        <div class="card mint">
           <div class="card-head"><h3 id="studFormTitle">Student Registration</h3></div>
           <div class="grid-4">
-            <div class="field">
-              <label>Admission No</label>
-              <input id="stAdm" placeholder="ADM-101">
-            </div>
-            <div class="field">
-              <label>Student Name</label>
-              <input id="stName" placeholder="Full name">
-            </div>
-            <div class="field">
-              <label>Class</label>
-              <input id="stClass" placeholder="e.g. 5">
-            </div>
-            <div class="field">
-              <label>Division</label>
-              <input id="stDiv" placeholder="e.g. A">
-            </div>
+            <div class="field"><label>Admission No</label><input id="stAdm" placeholder="ADM-101"></div>
+            <div class="field"><label>Student Name</label><input id="stName" placeholder="Full name"></div>
+            <div class="field"><label>Class</label><input id="stClass" placeholder="e.g. 5"></div>
+            <div class="field"><label>Division</label><input id="stDiv" placeholder="e.g. A"></div>
           </div>
           <div class="grid-4">
-            <div class="field">
-              <label>Place / Stop</label>
-              <input id="stPlace" placeholder="Boarding place">
-            </div>
-            <div class="field">
-              <label>Assign Bus</label>
-              <select id="stBusSelect"></select>
-            </div>
+            <div class="field"><label>Place / Stop</label><input id="stPlace" placeholder="Boarding place"></div>
+            <div class="field"><label>Assign Bus</label><select id="stBusSelect"></select></div>
             <div class="field">
               <label>Trip</label>
               <select id="stTrip">
@@ -617,36 +462,27 @@ tr:last-child td{border-bottom:0}
                 <option value="2nd Trip">2nd Trip</option>
               </select>
             </div>
-            <div class="field">
-              <label>Parent Phone</label>
-              <input id="stPhone" type="tel" placeholder="Mobile number">
-            </div>
+            <div class="field"><label>Parent Phone</label><input id="stPhone" type="tel" placeholder="Mobile number"></div>
           </div>
           <div class="btn-row" style="max-width:400px">
-            <button type="button" class="btn" id="btnSaveStudent">Save Student</button>
+            <button type="button" class="btn green" id="btnSaveStudent">Save Student</button>
             <button type="button" class="btn gray hide" id="btnCancelStudEdit">Cancel</button>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card warm">
           <div class="card-head">
             <h3>Bulk Student Upload (CSV / Paste)</h3>
-            <button type="button" class="btn sm blue" id="btnDownloadSample">Download Sample CSV</button>
+            <button type="button" class="btn sm amber" id="btnDownloadSample">Download Sample CSV</button>
           </div>
-          <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">
+          <div style="font-size:12px;color:#475569;margin-bottom:8px">
             Format: <strong>AdNo, Name, Class, Division, Place, BusNo, ParentPhone, Trip</strong>
           </div>
           <div class="grid-2">
-            <div class="field">
-              <label>Upload CSV File</label>
-              <input type="file" id="bulkCsvFile" accept=".csv,.txt">
-            </div>
-            <div class="field">
-              <label>Or Paste Rows Directly</label>
-              <textarea id="bulkPasteArea" rows="3" placeholder="ADM-102, Fathima, 4, B, Town Junction, Bus 1, 9847000001, 1st Trip"></textarea>
-            </div>
+            <div class="field"><label>Upload CSV File</label><input type="file" id="bulkCsvFile" accept=".csv,.txt"></div>
+            <div class="field"><label>Or Paste Rows Directly</label><textarea id="bulkPasteArea" rows="3" placeholder="ADM-102, Fathima, 4, B, Town Junction, Bus 1, 9847000001, 1st Trip"></textarea></div>
           </div>
-          <button type="button" class="btn blue" id="btnProcessBulk" style="max-width:240px">Upload Bulk Students</button>
+          <button type="button" class="btn" id="btnProcessBulk" style="max-width:240px">Upload Bulk Students</button>
         </div>
 
         <div class="card">
@@ -657,16 +493,7 @@ tr:last-child td{border-bottom:0}
           <div class="tablewrap">
             <table>
               <thead>
-                <tr>
-                  <th>Ad No</th>
-                  <th>Name</th>
-                  <th>Class &amp; Div</th>
-                  <th>Place</th>
-                  <th>Bus</th>
-                  <th>Trip</th>
-                  <th>Parent Phone</th>
-                  <th>Actions</th>
-                </tr>
+                <tr><th>Ad No</th><th>Name</th><th>Class &amp; Div</th><th>Place</th><th>Bus</th><th>Trip</th><th>Parent Phone</th><th>Actions</th></tr>
               </thead>
               <tbody id="studTableBody"></tbody>
             </table>
@@ -676,7 +503,7 @@ tr:last-child td{border-bottom:0}
 
       <!-- 3. BUS -->
       <section id="tab-bus" class="hide">
-        <div class="card">
+        <div class="card sand">
           <div class="card-head"><h3 id="busFormTitle">Add Bus &amp; Details</h3></div>
           <div class="grid-3">
             <div class="field"><label>Bus Number / Name</label><input id="bNo" placeholder="e.g. Bus 1"></div>
@@ -689,19 +516,17 @@ tr:last-child td{border-bottom:0}
             <div class="field"><label>Places / Route Details</label><input id="bPlaces" placeholder="Town, Market, Hospital, School"></div>
           </div>
           <div class="btn-row" style="max-width:400px">
-            <button type="button" class="btn" id="btnSaveBus">Save Bus</button>
+            <button type="button" class="btn green" id="btnSaveBus">Save Bus</button>
             <button type="button" class="btn gray hide" id="btnCancelBusEdit">Cancel</button>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card mint">
           <div class="card-head"><h3>Bus List</h3></div>
           <div class="tablewrap">
             <table>
               <thead>
-                <tr>
-                  <th>Bus No</th><th>Reg. No</th><th>Capacity</th><th>Driver</th><th>Cleaner</th><th>Places / Route Details</th><th>Actions</th>
-                </tr>
+                <tr><th>Bus No</th><th>Reg. No</th><th>Capacity</th><th>Driver</th><th>Cleaner</th><th>Places / Route Details</th><th>Actions</th></tr>
               </thead>
               <tbody id="busTableBody"></tbody>
             </table>
@@ -711,7 +536,7 @@ tr:last-child td{border-bottom:0}
 
       <!-- 4. BUS ROUTE -->
       <section id="tab-route" class="hide">
-        <div class="card">
+        <div class="card warm">
           <div class="card-head"><h3 id="routeFormTitle">Assign Route to Bus</h3></div>
           <div class="grid-4">
             <div class="field"><label>Select Bus</label><select id="rtBusSelect"></select></div>
@@ -720,7 +545,7 @@ tr:last-child td{border-bottom:0}
             <div class="field"><label>Trip Timing</label><input id="rtTime" placeholder="8:00 AM - 4:30 PM"></div>
           </div>
           <div class="btn-row" style="max-width:400px">
-            <button type="button" class="btn" id="btnSaveRoute">Save Bus Route</button>
+            <button type="button" class="btn green" id="btnSaveRoute">Save Bus Route</button>
             <button type="button" class="btn gray hide" id="btnCancelRouteEdit">Cancel</button>
           </div>
         </div>
@@ -740,7 +565,7 @@ tr:last-child td{border-bottom:0}
 
       <!-- 5. ATTENDANCE -->
       <section id="tab-attendance" class="hide">
-        <div id="parentMarkCard" class="card hide">
+        <div id="parentMarkCard" class="card sand hide">
           <div class="card-head"><h3>Parent Pick-Up / Drop Notification</h3></div>
           <div id="parentStudentInfo" style="margin-bottom:10px;font-size:14px"></div>
           <div class="grid-2">
@@ -753,7 +578,7 @@ tr:last-child td{border-bottom:0}
           </div>
         </div>
 
-        <div id="driverAttCard" class="card">
+        <div id="driverAttCard" class="card mint">
           <div class="card-head">
             <h3>Bus Attendance &amp; Parent Pick-up Alerts</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -772,42 +597,34 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- 6. OD ALLOWANCE -->
+      <!-- 6. OD ALLOWANCE (SINGLE DATE MULTI-STAFF BATCH ENTRY) -->
       <section id="tab-od" class="hide">
-        <div class="card">
-          <div class="card-head"><h3>Add OD Allowance (Extra Trip)</h3></div>
-          <div class="grid-4">
+        <div class="card sand">
+          <div class="card-head">
+            <h3>OD Allowance — Single Date Multi-Staff Entry</h3>
+            <button type="button" class="btn sm amber" id="btnAddOdRow">+ Add Driver / Cleaner Row</button>
+          </div>
+
+          <div class="grid-2" style="max-width:460px">
             <div class="field">
-              <label>Staff Type</label>
-              <select id="odStaffType">
-                <option value="Driver">Driver</option>
-                <option value="Cleaner">Cleaner</option>
-              </select>
+              <label>Select Date (ഒറ്റ ഡേറ്റിൽ എല്ലാവരെയും ചേർക്കാം)</label>
+              <input type="date" id="odBatchDate">
             </div>
-            <div class="field"><label>Driver / Cleaner Name (Aar poyi)</label><input id="odStaffName" placeholder="Enter name"></div>
-            <div class="field"><label>Place (Evide poyi)</label><input id="odPlace" placeholder="Enter destination"></div>
-            <div class="field"><label>Fare / Allowance (₹)</label><input id="odFare" type="number" min="0" step="0.01" placeholder="0.00"></div>
           </div>
-          <div class="grid-2">
-            <div class="field"><label>Date</label><input type="date" id="odDate"></div>
-            <div class="field"><label>Purpose (Enthinu poyi)</label><input id="odNote" placeholder="e.g. Sports Meet / Hospital / Special Trip"></div>
-          </div>
-          <button type="button" class="btn green" id="btnSaveOd" style="max-width:240px">Save OD Allowance</button>
+
+          <div id="odBatchRowsContainer"></div>
+
+          <button type="button" class="btn green" id="btnSaveOdBatch" style="max-width:260px;margin-top:6px">
+            Save All OD Allowances for Date
+          </button>
         </div>
 
-        <div class="card">
+        <div class="card mint">
           <div class="card-head">
-            <h3>OD Allowance Register</h3>
-            <strong style="color:#58e692">Total: ₹<span id="odSumText">0.00</span></strong>
+            <h3>Saved OD Dates Summary</h3>
+            <strong style="color:#1f6629">Grand Total: ₹<span id="odSumText">0.00</span></strong>
           </div>
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr><th>Date</th><th>Role</th><th>Name</th><th>Place</th><th>Purpose</th><th>Allowance (₹)</th><th>Action</th></tr>
-              </thead>
-              <tbody id="odTableBody"></tbody>
-            </table>
-          </div>
+          <div id="odSavedGroupsContainer"></div>
         </div>
       </section>
 
@@ -815,10 +632,11 @@ tr:last-child td{border-bottom:0}
       <section id="tab-report" class="hide">
         <div class="subtabs no-print">
           <button type="button" class="subtab-btn active" data-subtab="rep-bus">🚌 Bus Students Report</button>
-          <button type="button" class="subtab-btn" data-subtab="rep-od">💰 OD Allowance Report (Sign Sheet)</button>
+          <button type="button" class="subtab-btn" data-subtab="rep-od">💰 OD Allowance Separate Tables</button>
         </div>
 
-        <div id="subtab-rep-bus" class="card">
+        <!-- BUS STUDENTS REPORT -->
+        <div id="subtab-rep-bus" class="card mint">
           <div class="card-head">
             <h3>Bus-wise Student Report</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
@@ -828,13 +646,13 @@ tr:last-child td{border-bottom:0}
                 <option value="1st Trip">1st Trip</option>
                 <option value="2nd Trip">2nd Trip</option>
               </select>
-              <button type="button" class="btn sm blue" onclick="window.print()">Print Report</button>
+              <button type="button" class="btn sm amber" onclick="window.print()">Print Report</button>
             </div>
           </div>
           <div class="report-banner">
             <div style="font-size:15px;font-weight:800" id="repBusSchoolName"></div>
             <div style="font-size:12px;margin-top:2px" id="repBusSchoolAddr"></div>
-            <div style="font-size:12.5px;font-weight:700;margin-top:4px" id="repHeaderSummary"></div>
+            <div style="font-size:12.5px;font-weight:700;margin-top:4px;color:#2f3b18" id="repHeaderSummary"></div>
           </div>
           <div class="tablewrap">
             <table>
@@ -848,45 +666,29 @@ tr:last-child td{border-bottom:0}
           </div>
         </div>
 
-        <div id="subtab-rep-od" class="card hide">
+        <!-- OD ALLOWANCE SEPARATE TABLES PER DATE -->
+        <div id="subtab-rep-od" class="card warm hide">
           <div class="card-head">
-            <h3>OD Allowance Report &amp; Signature Sheet</h3>
-            <button type="button" class="btn sm blue no-print" onclick="window.print()">Print OD Sign Sheet</button>
-          </div>
-          <div class="report-banner">
-            <div style="font-size:16px;font-weight:800" id="repOdSchoolName"></div>
-            <div style="font-size:12px;margin-top:2px" id="repOdSchoolAddr"></div>
-            <div style="font-size:12.5px;font-weight:700;margin-top:4px">
-              OD ALLOWANCE STATEMENT • Total Allowance: ₹<span id="repOdTotal">0.00</span>
+            <h3>OD Allowance Report (Separate Table per Date &amp; Signature)</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+              <select id="repOdDateFilter" style="width:auto"><option value="">All Dates</option></select>
+              <button type="button" class="btn sm amber" onclick="window.print()">Print OD Report</button>
             </div>
           </div>
-          <div class="grid-4 no-print" style="margin-bottom:8px">
-            <div class="field"><label>Role</label><select id="repOdRole"><option value="Driver">Driver</option><option value="Cleaner">Cleaner</option></select></div>
-            <div class="field"><label>Name (Aar poyi)</label><input id="repOdName" placeholder="Enter name"></div>
-            <div class="field"><label>Place (Evide poyi)</label><input id="repOdPlace" placeholder="Destination"></div>
-            <div class="field"><label>Allowance (₹)</label><input id="repOdFare" type="number" min="0" step="0.01" placeholder="0.00"></div>
+          <div class="report-banner">
+            <div style="font-size:15.5px;font-weight:800" id="repOdSchoolName"></div>
+            <div style="font-size:12px;margin-top:2px" id="repOdSchoolAddr"></div>
+            <div style="font-size:12.5px;font-weight:700;margin-top:4px;color:#2f3b18">
+              Total OD Allowance: ₹<span id="repOdTotal">0.00</span>
+            </div>
           </div>
-          <div class="grid-2 no-print">
-            <div class="field"><label>Date</label><input type="date" id="repOdDate"></div>
-            <div class="field"><label>Purpose (Enthinu poyi)</label><input id="repOdNote" placeholder="Reason for extra trip"></div>
-          </div>
-          <button type="button" class="btn green no-print" id="btnAddFromOdReport" style="max-width:260px;margin-bottom:12px">Add to OD Report</button>
-          <div class="tablewrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>SL</th><th>Date</th><th>Role</th><th>Name</th><th>Place</th><th>Purpose</th><th>Amount (₹)</th><th>Signature</th><th class="no-print">Action</th>
-                </tr>
-              </thead>
-              <tbody id="repOdTableBody"></tbody>
-            </table>
-          </div>
+          <div id="repOdSeparateTables"></div>
         </div>
       </section>
 
       <!-- 8. SETTINGS -->
       <section id="tab-settings" class="hide">
-        <div class="card">
+        <div class="card sand">
           <div class="card-head"><h3>School &amp; Role Passwords Settings</h3></div>
           <div class="grid-2">
             <div class="field"><label>School Name</label><input id="setSchoolName" placeholder="School Name"></div>
@@ -897,7 +699,7 @@ tr:last-child td{border-bottom:0}
             <div class="field"><label>Driver Password</label><input id="setDriverPin" placeholder="1234"></div>
             <div class="field"><label>Parent Password</label><input id="setParentPass" placeholder="1234"></div>
           </div>
-          <button type="button" class="btn" id="btnSaveGeneralSet" style="max-width:240px">Save Settings</button>
+          <button type="button" class="btn green" id="btnSaveGeneralSet" style="max-width:240px">Save Settings</button>
         </div>
       </section>
 
@@ -920,13 +722,13 @@ const FIREBASE_CONFIG = {
 };
 
 const TAB_TITLES = {
-  home: ["Home Dashboard", "Live Bus Status, Fleet & Transport Overview"],
+  home: ["Home Dashboard", "School Address, Fleet & Live Bus Location"],
   students: ["Students", "Student Registration, Trips & Bulk Upload"],
   bus: ["Bus", "Manage School Buses, Crew & Places"],
   route: ["Bus Route", "Assign Routes & Boarding Stops to Buses"],
   attendance: ["Attendance", "Parent Pick-Up Alerts & Optional Driver Attendance"],
-  od: ["OD Allowance", "Driver & Cleaner Extra Trip Allowance"],
-  report: ["Report", "Bus Trip Report & OD Allowance Signature Sheet"],
+  od: ["OD Allowance", "Add Multiple Drivers & Cleaners on a Single Date"],
+  report: ["Report", "Bus Trip Report & Separate OD Tables with Signature"],
   settings: ["Settings", "School Address & Role Passwords"]
 };
 
@@ -935,15 +737,15 @@ const today = () => new Date().toISOString().slice(0,10);
 const uid = p => p + "_" + Date.now() + "_" + Math.random().toString(36).slice(2,5);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-let settings = JSON.parse(localStorage.getItem("sb_v5_settings") || '{"schoolName":"KYHSS SCHOOL","schoolAddress":"Main Road, Kurumbathur, Malappuram, Kerala","adminPass":"1234","driverPin":"1234","parentPass":"1234"}');
-let buses = JSON.parse(localStorage.getItem("sb_v5_buses") || '[{"id":"b1","busNo":"Bus 1","reg":"KL-10-AB-1234","cap":45,"driver":"Rajan - 9847011223","cleaner":"Mani - 9847099887","places":"Town, Market, Hospital, School"}]');
-let routes = JSON.parse(localStorage.getItem("sb_v5_routes") || '[{"id":"r1","busId":"b1","name":"Route 1 - Town","stops":"Town Junction, Market, Hospital","time":"8:00 AM - 4:30 PM"}]');
-let students = JSON.parse(localStorage.getItem("sb_v5_students") || '[{"id":"s1","adm":"ADM-101","name":"Aryan Menon","cls":"5","div":"A","place":"Town Junction","busId":"b1","trip":"1st Trip","phone":"9447123456"}]');
-let attendance = JSON.parse(localStorage.getItem("sb_v5_att") || '{}');
-let ods = JSON.parse(localStorage.getItem("sb_v5_od") || '[]');
-let busLocations = JSON.parse(localStorage.getItem("sb_v5_locs") || '{}');
+let settings = JSON.parse(localStorage.getItem("sb_v6_settings") || '{"schoolName":"KYHSS SCHOOL","schoolAddress":"Main Road, Kurumbathur, Malappuram, Kerala","adminPass":"1234","driverPin":"1234","parentPass":"1234"}');
+let buses = JSON.parse(localStorage.getItem("sb_v6_buses") || '[{"id":"b1","busNo":"Bus 1","reg":"KL-10-AB-1234","cap":45,"driver":"Rajan - 9847011223","cleaner":"Mani - 9847099887","places":"Town, Market, Hospital, School"}]');
+let routes = JSON.parse(localStorage.getItem("sb_v6_routes") || '[{"id":"r1","busId":"b1","name":"Route 1 - Town","stops":"Town Junction, Market, Hospital","time":"8:00 AM - 4:30 PM"}]');
+let students = JSON.parse(localStorage.getItem("sb_v6_students") || '[{"id":"s1","adm":"ADM-101","name":"Aryan Menon","cls":"5","div":"A","place":"Town Junction","busId":"b1","trip":"1st Trip","phone":"9447123456"}]');
+let attendance = JSON.parse(localStorage.getItem("sb_v6_att") || '{}');
+let ods = JSON.parse(localStorage.getItem("sb_v6_od") || '[]');
+let busLocations = JSON.parse(localStorage.getItem("sb_v6_locs") || '{}');
 
-let currentSession = JSON.parse(sessionStorage.getItem("sb_v5_session") || "null");
+let currentSession = JSON.parse(sessionStorage.getItem("sb_v6_session") || "null");
 let selectedLoginRole = "admin";
 let activeSubTab = "rep-bus";
 let editStudId = "", editBusId = "", editRouteId = "";
@@ -984,13 +786,13 @@ async function initFirebase(){
 }
 
 function saveLocal(){
-  localStorage.setItem("sb_v5_settings", JSON.stringify(settings));
-  localStorage.setItem("sb_v5_buses", JSON.stringify(buses));
-  localStorage.setItem("sb_v5_routes", JSON.stringify(routes));
-  localStorage.setItem("sb_v5_students", JSON.stringify(students));
-  localStorage.setItem("sb_v5_att", JSON.stringify(attendance));
-  localStorage.setItem("sb_v5_od", JSON.stringify(ods));
-  localStorage.setItem("sb_v5_locs", JSON.stringify(busLocations));
+  localStorage.setItem("sb_v6_settings", JSON.stringify(settings));
+  localStorage.setItem("sb_v6_buses", JSON.stringify(buses));
+  localStorage.setItem("sb_v6_routes", JSON.stringify(routes));
+  localStorage.setItem("sb_v6_students", JSON.stringify(students));
+  localStorage.setItem("sb_v6_att", JSON.stringify(attendance));
+  localStorage.setItem("sb_v6_od", JSON.stringify(ods));
+  localStorage.setItem("sb_v6_locs", JSON.stringify(busLocations));
 }
 
 async function pushToCloud(){
@@ -1065,13 +867,13 @@ $("btnDoLogin").addEventListener("click", () => {
     if(pPass !== (settings.parentPass || "1234")){ toast("Wrong Parent Password", "err"); return; }
     currentSession = { role: "parent", studentId: st.id, label: `PARENT (${st.name})` };
   }
-  sessionStorage.setItem("sb_v5_session", JSON.stringify(currentSession));
+  sessionStorage.setItem("sb_v6_session", JSON.stringify(currentSession));
   applySessionUI();
 });
 
 $("btnLogout").addEventListener("click", () => {
   currentSession = null;
-  sessionStorage.removeItem("sb_v5_session");
+  sessionStorage.removeItem("sb_v6_session");
   $("appShell").classList.add("hide");
   $("loginScreen").classList.remove("hide");
   populateLoginDrivers();
@@ -1387,35 +1189,80 @@ $("attTableBody").addEventListener("click", async e => {
   await pushToCloud(); renderAll(); toast("Attendance Updated");
 });
 
-/* OD Allowance */
-async function addOdEntry(role, name, place, fare, date, note){
-  if(!name || !place || fare <= 0){ toast("Enter Name, Place, and Allowance", "err"); return false; }
-  ods.unshift({ id: uid("od"), role, name, place, fare, date: date || today(), note });
-  await pushToCloud(); renderAll(); toast("OD Allowance Added");
-  return true;
+/* OD ALLOWANCE — MULTI STAFF ON SINGLE DATE */
+function createOdRowHtml(role="Driver", name="", place="", note="", fare=""){
+  return `<div class="od-batch-row">
+    <select class="od-r-role">
+      <option value="Driver" ${role==="Driver"?"selected":""}>Driver</option>
+      <option value="Cleaner" ${role==="Cleaner"?"selected":""}>Cleaner</option>
+    </select>
+    <input class="od-r-name" placeholder="Name (ആർ പോയി)" value="${esc(name)}">
+    <input class="od-r-place" placeholder="Place (എവിടെ പോയി)" value="${esc(place)}">
+    <input class="od-r-note" placeholder="Purpose (എന്തിനു പോയി)" value="${esc(note)}">
+    <input class="od-r-fare" type="number" min="0" step="0.01" placeholder="Amount ₹" value="${esc(fare)}">
+    <button type="button" class="btn sm del btn-rem-od-row" title="Remove row">✕</button>
+  </div>`;
 }
-$("btnSaveOd").addEventListener("click", async () => {
-  if(await addOdEntry($("odStaffType").value, $("odStaffName").value.trim(), $("odPlace").value.trim(), Number($("odFare").value)||0, $("odDate").value||today(), $("odNote").value.trim())){
-    $("odStaffName").value=""; $("odPlace").value=""; $("odFare").value=""; $("odNote").value="";
+
+function initOdBatchForm(){
+  $("odBatchDate").value = today();
+  $("odBatchRowsContainer").innerHTML = createOdRowHtml("Driver") + createOdRowHtml("Cleaner");
+}
+
+$("btnAddOdRow").addEventListener("click", () => {
+  $("odBatchRowsContainer").insertAdjacentHTML("beforeend", createOdRowHtml("Driver"));
+});
+
+$("odBatchRowsContainer").addEventListener("click", e => {
+  const rem = e.target.closest(".btn-rem-od-row");
+  if(rem && $("odBatchRowsContainer").children.length > 1){
+    rem.parentElement.remove();
   }
 });
-$("btnAddFromOdReport").addEventListener("click", async () => {
-  if(await addOdEntry($("repOdRole").value, $("repOdName").value.trim(), $("repOdPlace").value.trim(), Number($("repOdFare").value)||0, $("repOdDate").value||today(), $("repOdNote").value.trim())){
-    $("repOdName").value=""; $("repOdPlace").value=""; $("repOdFare").value=""; $("repOdNote").value="";
+
+$("btnSaveOdBatch").addEventListener("click", async () => {
+  const dateVal = $("odBatchDate").value || today();
+  const rows = [...$("odBatchRowsContainer").querySelectorAll(".od-batch-row")];
+  let addedCount = 0;
+
+  rows.forEach(r => {
+    const role = r.querySelector(".od-r-role").value;
+    const name = r.querySelector(".od-r-name").value.trim();
+    const place = r.querySelector(".od-r-place").value.trim();
+    const note = r.querySelector(".od-r-note").value.trim();
+    const fare = Number(r.querySelector(".od-r-fare").value) || 0;
+    if(name && place && fare > 0){
+      ods.push({ id: uid("od"), date: dateVal, role, name, place, note, fare });
+      addedCount++;
+    }
+  });
+
+  if(!addedCount){
+    toast("Fill Name, Place & Amount for at least one staff", "err");
+    return;
   }
+
+  await pushToCloud();
+  initOdBatchForm();
+  renderAll();
+  toast(`${addedCount} Staff OD entries saved for ${dateVal}`);
 });
+
 async function handleOdDelete(e){
   const dl = e.target.closest("[data-del-od]");
   if(dl && confirm("Delete this OD entry?")){
     ods = ods.filter(x => x.id !== dl.dataset.delOd);
-    await pushToCloud(); renderAll(); toast("OD Entry Deleted");
+    await pushToCloud();
+    renderAll();
+    toast("OD Entry Deleted");
   }
 }
-$("odTableBody").addEventListener("click", handleOdDelete);
-$("repOdTableBody").addEventListener("click", handleOdDelete);
+$("odSavedGroupsContainer").addEventListener("click", handleOdDelete);
+$("repOdSeparateTables").addEventListener("click", handleOdDelete);
 
 $("repBusSelect").addEventListener("change", renderAll);
 $("repTripSelect").addEventListener("change", renderAll);
+$("repOdDateFilter").addEventListener("change", renderAll);
 
 /* Settings */
 $("btnSaveGeneralSet").addEventListener("click", async () => {
@@ -1466,15 +1313,12 @@ function renderAll(){
   /* Live Location Widget */
   const busOpts = buses.map(b => `<option value="${esc(b.id)}">${esc(b.busNo)} (${esc(b.reg)})</option>`).join("");
   $("liveBusSelect").innerHTML = busOpts;
-  if(currentSession?.role === "driver"){
-    $("liveBusSelect").value = currentSession.busId;
+  if(currentSession?.role === "driver" || currentSession?.role === "admin"){
+    if(currentSession?.role === "driver") $("liveBusSelect").value = currentSession.busId;
     $("liveDriverControls").classList.remove("hide");
     $("liveParentView").classList.add("hide");
-    const loc = busLocations[currentSession.busId];
+    const loc = busLocations[$("liveBusSelect").value];
     $("liveLastUpdated").textContent = loc?.time ? `Last updated: ${loc.time}` : "Not updated yet";
-  }else if(currentSession?.role === "admin"){
-    $("liveDriverControls").classList.remove("hide");
-    $("liveParentView").classList.add("hide");
   }else if(currentSession?.role === "parent"){
     $("liveDriverControls").classList.add("hide");
     $("liveParentView").classList.remove("hide");
@@ -1502,7 +1346,7 @@ function renderAll(){
       <td><span class="badge bus">${esc(b.busNo)}</span></td>
       <td><strong>${esc(b.reg)}</strong></td>
       <td>D: ${esc(b.driver || "-")}<br><small>C: ${esc(b.cleaner || "-")}</small></td>
-      <td>${esc(bRoutes || b.places || "-")}${loc?.stop ? `<br><small style="color:#58e692">📍 ${esc(loc.stop)} (${esc(loc.time || "")})</small>` : ""}</td>
+      <td>${esc(bRoutes || b.places || "-")}${loc?.stop ? `<br><small style="color:#2e7d32;font-weight:700">📍 ${esc(loc.stop)} (${esc(loc.time || "")})</small>` : ""}</td>
       <td><strong>${stCount} / ${b.cap}</strong></td>
     </tr>`;
   }).join("") : '<tr><td colspan="5">No buses added</td></tr>';
@@ -1526,13 +1370,8 @@ function renderAll(){
   $("studTableBody").innerHTML = filteredStuds.length ? filteredStuds.map(s => {
     const b = buses.find(x => x.id === s.busId);
     return `<tr>
-      <td><strong>${esc(s.adm)}</strong></td>
-      <td>${esc(s.name)}</td>
-      <td>${esc(s.cls)} - ${esc(s.div)}</td>
-      <td>${esc(s.place)}</td>
-      <td><span class="badge bus">${b ? esc(b.busNo) : "-"}</span></td>
-      <td>${esc(s.trip || "1st Trip")}</td>
-      <td>${esc(s.phone)}</td>
+      <td><strong>${esc(s.adm)}</strong></td><td>${esc(s.name)}</td><td>${esc(s.cls)} - ${esc(s.div)}</td><td>${esc(s.place)}</td>
+      <td><span class="badge bus">${b ? esc(b.busNo) : "-"}</span></td><td>${esc(s.trip || "1st Trip")}</td><td>${esc(s.phone)}</td>
       <td>
         <button class="btn sm edit" data-edit-st="${esc(s.id)}">Edit</button>
         <button class="btn sm del" data-del-st="${esc(s.id)}">Del</button>
@@ -1590,14 +1429,43 @@ function renderAll(){
     }).join("") : '<tr><td colspan="6">No students in this bus</td></tr>';
   }
 
+  /* Group OD entries by Date */
   $("odSumText").textContent = totalOd.toFixed(2);
-  $("odTableBody").innerHTML = ods.length ? ods.map(o => `<tr>
-    <td>${esc(o.date)}</td><td><span class="badge bus">${esc(o.role)}</span></td>
-    <td><strong>${esc(o.name)}</strong></td><td>${esc(o.place)}</td><td>${esc(o.note || "-")}</td>
-    <td><strong style="color:#58e692">₹${Number(o.fare).toFixed(2)}</strong></td>
-    <td><button class="btn sm del" data-del-od="${esc(o.id)}">Del</button></td>
-  </tr>`).join("") : '<tr><td colspan="7">No OD allowance records</td></tr>';
+  const groupedByDate = {};
+  ods.forEach(o => {
+    const dk = o.date || today();
+    if(!groupedByDate[dk]) groupedByDate[dk] = [];
+    groupedByDate[dk].push(o);
+  });
+  const sortedDates = Object.keys(groupedByDate).sort().reverse();
 
+  $("odSavedGroupsContainer").innerHTML = sortedDates.length ? sortedDates.map(dk => {
+    const list = groupedByDate[dk];
+    const daySum = list.reduce((a, b) => a + (Number(b.fare) || 0), 0);
+    return `<div class="od-group-card">
+      <div class="od-group-head">
+        <span>📅 Date: ${esc(dk)} (${list.length} Staff)</span>
+        <span>Day Total: ₹${daySum.toFixed(2)}</span>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>SL</th><th>Role</th><th>Name (ആർ പോയി)</th><th>Place (എവിടെ പോയി)</th><th>Purpose (എന്തിനു പോയി)</th><th>Amount (₹)</th><th>Del</th></tr>
+          </thead>
+          <tbody>
+            ${list.map((o, i) => `<tr>
+              <td>${i+1}</td><td><span class="badge bus">${esc(o.role)}</span></td>
+              <td><strong>${esc(o.name)}</strong></td><td>${esc(o.place)}</td><td>${esc(o.note || "-")}</td>
+              <td><strong>₹${Number(o.fare).toFixed(2)}</strong></td>
+              <td><button class="btn sm del" data-del-od="${esc(o.id)}">Del</button></td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join("") : '<div style="font-size:13px;color:#525e3c">No OD allowance records yet.</div>';
+
+  /* Bus Students Report */
   const repBusId = $("repBusSelect").value;
   const repTrip = $("repTripSelect").value;
   const repStuds = students.filter(s => (!repBusId || s.busId === repBusId) && (!repTrip || (s.trip || "1st Trip") === repTrip));
@@ -1618,22 +1486,52 @@ function renderAll(){
     </tr>`;
   }).join("") : '<tr><td colspan="8">No students found for selected filter</td></tr>';
 
+  /* OD Separate Tables per Date in Report */
+  const curOdDateFilter = $("repOdDateFilter").value;
+  $("repOdDateFilter").innerHTML = '<option value="">All Dates</option>' +
+    sortedDates.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+  if(curOdDateFilter && sortedDates.includes(curOdDateFilter)){
+    $("repOdDateFilter").value = curOdDateFilter;
+  }
+
+  const datesToShow = $("repOdDateFilter").value ? [$("repOdDateFilter").value] : sortedDates;
   $("repOdSchoolName").textContent = sName;
   $("repOdSchoolAddr").textContent = sAddr;
   $("repOdTotal").textContent = totalOd.toFixed(2);
-  $("repOdTableBody").innerHTML = ods.length ? ods.map((o, idx) => `<tr>
-    <td>${idx+1}</td><td>${esc(o.date)}</td><td>${esc(o.role)}</td>
-    <td><strong>${esc(o.name)}</strong></td><td>${esc(o.place)}</td>
-    <td>${esc(o.note || "-")}</td><td><strong>₹${Number(o.fare).toFixed(2)}</strong></td>
-    <td class="sig-cell"></td>
-    <td class="no-print"><button class="btn sm del" data-del-od="${esc(o.id)}">Del</button></td>
-  </tr>`).join("") : '<tr><td colspan="9">No OD allowance entries yet</td></tr>';
+
+  $("repOdSeparateTables").innerHTML = datesToShow.length ? datesToShow.map(dk => {
+    const list = groupedByDate[dk] || [];
+    const subSum = list.reduce((a, b) => a + (Number(b.fare) || 0), 0);
+    return `<div class="od-group-card">
+      <div class="od-group-head">
+        <span>📅 OD Statement — Date: ${esc(dk)}</span>
+        <span>Subtotal: ₹${subSum.toFixed(2)}</span>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SL</th><th>Role</th><th>Name</th><th>Place</th><th>Purpose</th><th>Allowance (₹)</th><th>Signature</th><th class="no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map((o, i) => `<tr>
+              <td>${i+1}</td><td>${esc(o.role)}</td><td><strong>${esc(o.name)}</strong></td>
+              <td>${esc(o.place)}</td><td>${esc(o.note || "-")}</td>
+              <td><strong>₹${Number(o.fare).toFixed(2)}</strong></td>
+              <td class="sig-cell"></td>
+              <td class="no-print"><button class="btn sm del" data-del-od="${esc(o.id)}">Del</button></td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join("") : '<div style="font-size:13px;color:#525e3c">No OD entries to display.</div>';
 }
 
 $("attDateInput").value = today();
 $("parentAttDate").value = today();
-$("odDate").value = today();
-$("repOdDate").value = today();
+initOdBatchForm();
 
 await initFirebase();
 applySessionUI();
